@@ -1,0 +1,406 @@
+/* ============================================
+   TOGETHER APP — Wine & Beige Edition
+   OTP Verification Page
+   Save as: myapp/static/myapp/css/otp.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+    --bg:           #F5F0EA;
+    --card-bg:      #FDFAF6;
+
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+
+    --beige:        #C4A882;
+    --beige-soft:   #D9C4A8;
+    --beige-light:  #F0E8DC;
+
+    --text-main:    #1A0A10;
+    --text-sub:     #3D2020;
+    --text-muted:   #6B5050;
+
+    --border:       rgba(114, 32, 54, 0.12);
+    --shadow-card:  0 4px 24px rgba(114, 32, 54, 0.08);
+    --radius-card:  20px;
+    --radius-pill:  999px;
+    --radius-input: 14px;
+
+    /* expose --primary for inline styles in HTML */
+    --primary:      #722036;
+}
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+*:focus         { outline: none !important; }
+*:focus-visible { outline: none !important; box-shadow: none !important; }
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ══════════════════════════════════════
+   BACKGROUND DECORATION
+══════════════════════════════════════ */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-page::before {
+    content: '';
+    position: fixed;
+    top: -120px;
+    left: -120px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(114, 32, 54, 0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+.auth-page::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    right: -100px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(196, 168, 130, 0.10) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ══════════════════════════════════════
+   AUTH CARD
+══════════════════════════════════════ */
+.auth-card {
+    position: relative;
+    z-index: 1;
+    background: var(--card-bg);
+    border-radius: var(--radius-card);
+    padding: 44px 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+    animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    text-align: center;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ══════════════════════════════════════
+   BRAND
+══════════════════════════════════════ */
+.brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--wine);
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+.brand i {
+    color: var(--beige);
+    font-size: 26px;
+}
+
+/* brand divider */
+.brand::after {
+    display: none;
+}
+
+.brand-divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--wine), var(--beige));
+    border-radius: 2px;
+    margin: 0 auto 24px;
+    opacity: 0.5;
+}
+
+/* ══════════════════════════════════════
+   ICON BADGE
+══════════════════════════════════════ */
+.auth-icon-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--wine-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: badgePop 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.auth-icon-badge i {
+    color: var(--wine);
+    font-size: 26px;
+}
+
+@keyframes badgePop {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ══════════════════════════════════════
+   HEADINGS & TEXT
+══════════════════════════════════════ */
+.auth-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+.auth-card > p,
+.auth-card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+/* ══════════════════════════════════════
+   OTP INPUTS
+══════════════════════════════════════ */
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 24px 0;
+}
+
+.otp-input {
+    width: 48px;
+    height: 54px;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--wine);
+    background: var(--beige-light);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-input);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    outline: none !important;
+    -webkit-appearance: none;
+    caret-color: var(--wine);
+}
+
+.otp-input::placeholder {
+    color: var(--beige-soft);
+}
+
+.otp-input:focus {
+    border-color: var(--wine-muted) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(114, 32, 54, 0.10) !important;
+    transform: translateY(-2px);
+    outline: none !important;
+}
+
+/* filled state */
+.otp-input:not(:placeholder-shown) {
+    background: var(--wine-light);
+    border-color: var(--wine-muted);
+}
+
+/* disabled state (expired) */
+.otp-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ══════════════════════════════════════
+   SUBMIT BUTTON
+══════════════════════════════════════ */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: var(--radius-pill);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--wine);
+    color: #fff;
+    margin-bottom: 4px;
+}
+.btn-primary:hover {
+    background: var(--wine-soft);
+    box-shadow: 0 6px 20px rgba(114, 32, 54, 0.28);
+    transform: translateY(-1px);
+}
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ══════════════════════════════════════
+   TIMER
+══════════════════════════════════════ */
+#timer {
+    color: var(--wine);
+    font-weight: 600;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+/* ══════════════════════════════════════
+   AUTH FOOTER
+══════════════════════════════════════ */
+.auth-footer {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+.auth-footer a {
+    color: var(--wine);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+.auth-footer a:hover {
+    color: var(--wine-soft);
+    text-decoration: underline;
+}
+
+/* ══════════════════════════════════════
+   MOBILE
+══════════════════════════════════════ */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 36px 20px 28px;
+        border-radius: 16px;
+    }
+    .auth-card h2 {
+        font-size: 20px;
+    }
+    .otp-input {
+        width: 42px;
+        height: 50px;
+        font-size: 20px;
+        border-radius: 10px;
+    }
+    .otp-inputs {
+        gap: 8px;
+    }
+}
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode {
+    background: #1a1a1a !important;
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-page::before {
+    background: radial-gradient(circle, rgba(114, 32, 54, 0.12) 0%, transparent 70%) !important;
+}
+
+body.dark-mode .auth-card {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+
+body.dark-mode .auth-card h2 {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-card > p {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .brand {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-icon-badge {
+    background: rgba(114, 32, 54, 0.3) !important;
+}
+
+body.dark-mode .auth-icon-badge i {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .input-group label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .input-control {
+    background: #2e2e2e !important;
+    color: #f0f0f0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .input-control::placeholder {
+    color: #666666 !important;
+}
+
+body.dark-mode .input-control:focus {
+    background: #333333 !important;
+    border-color: var(--wine-muted) !important;
+}
+
+body.dark-mode .input-wrapper .input-icon {
+    color: #888888 !important;
+}
+
+body.dark-mode .error-msg {
+    background: rgba(114, 32, 54, 0.2) !important;
+    border-color: rgba(114, 32, 54, 0.4) !important;
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .auth-footer {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .auth-footer a {
+    color: #e8a0b0 !important;
+}

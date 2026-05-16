@@ -1,0 +1,375 @@
+/* ============================================
+   TOGETHER APP — Login Page
+   Wine & Beige Edition — matches home.css
+   Save as: myapp/static/myapp/css/login.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables (same as home.css) ── */
+:root {
+    --bg:           #F5F0EA;
+    --card-bg:      #FDFAF6;
+
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+
+    --beige:        #C4A882;
+    --beige-soft:   #D9C4A8;
+    --beige-light:  #F0E8DC;
+
+    --text-main:    #1A0F14;
+    --text-sub:     #4A2B33;
+    --text-muted:   #7B6268;
+
+    --border:       rgba(114, 32, 54, 0.12);
+    --shadow-card:  0 4px 24px rgba(114, 32, 54, 0.09);
+    --radius-card:  20px;
+    --radius-pill:  999px;
+}
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0 !important;
+    background: var(--bg) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: var(--text-main) !important;
+    min-height: 100vh !important;
+
+    /* Subtle warm texture via radial gradients */
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(114, 32, 54, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(196, 168, 130, 0.12) 0%, transparent 55%) !important;
+}
+
+/* ══════════════════════════════════════
+   AUTH PAGE — centered layout
+══════════════════════════════════════ */
+.auth-page {
+    background: transparent !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 40px 16px !important;
+}
+
+/* ══════════════════════════════════════
+   AUTH CARD
+══════════════════════════════════════ */
+.auth-card {
+    background: var(--card-bg) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 44px 48px !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    text-align: left !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* ══════════════════════════════════════
+   BRAND / LOGO
+══════════════════════════════════════ */
+.auth-card .brand {
+    justify-content: center !important;
+    margin-bottom: 10px !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--wine) !important;
+    letter-spacing: 0.4px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+.auth-card .brand img {
+    filter: none !important;
+    /* If logo is white/light colored, tint it wine */
+    filter: sepia(1) saturate(3) hue-rotate(300deg) brightness(0.5) !important;
+}
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.auth-divider {
+    border: none !important;
+    border-top: 1px solid var(--border) !important;
+    margin: 0 0 24px !important;
+}
+
+/* ══════════════════════════════════════
+   HEADINGS & SUBTEXT
+══════════════════════════════════════ */
+.auth-card h2 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    margin-bottom: 4px !important;
+    font-family: 'Cormorant Garamond', serif !important;
+    letter-spacing: 0.2px !important;
+}
+.auth-card > form > p,
+.auth-card > p {
+    font-size: 13.5px !important;
+    color: var(--text-muted) !important;
+    margin-bottom: 26px !important;
+}
+
+/* ══════════════════════════════════════
+   INPUT LABELS
+══════════════════════════════════════ */
+.auth-card .input-group label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-sub) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+}
+
+/* ══════════════════════════════════════
+   INPUT FIELDS
+══════════════════════════════════════ */
+.auth-card .input-control {
+    background: var(--beige-light) !important;
+    border: 1.5px solid transparent !important;
+    color: var(--text-main) !important;
+    border-radius: 10px !important;
+    padding: 11px 14px !important;
+    width: 100% !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 14px !important;
+    transition: border-color 0.18s ease, background 0.18s ease !important;
+    outline: none !important;
+}
+.auth-card .input-control::placeholder {
+    color: var(--text-muted) !important;
+}
+.auth-card .input-control:focus {
+    border-color: var(--wine-muted) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(114, 32, 54, 0.07) !important;
+}
+
+/* ── Browser autofill override — kills blue background ── */
+.auth-card .input-control:-webkit-autofill,
+.auth-card .input-control:-webkit-autofill:hover,
+.auth-card .input-control:-webkit-autofill:focus,
+.auth-card .input-control:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 999px var(--beige-light) inset !important;
+    box-shadow: 0 0 0 999px var(--beige-light) inset !important;
+    -webkit-text-fill-color: var(--text-main) !important;
+    caret-color: var(--text-main) !important;
+    border-color: transparent !important;
+    transition: background-color 9999s ease-in-out 0s !important;
+}
+
+/* input-group spacing */
+.auth-card .input-group {
+    margin-bottom: 18px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    width: 100% !important;
+}
+
+/* ══════════════════════════════════════
+   REMEMBER ME + FORGOT PASSWORD ROW
+══════════════════════════════════════ */
+.auth-card .flex-between {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+.auth-card .flex-between label {
+    color: var(--text-sub) !important;
+    font-size: 13px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    cursor: pointer !important;
+}
+
+/* Checkbox styled wine */
+.auth-card .flex-between input[type="checkbox"] {
+    accent-color: var(--wine) !important;
+    width: 14px !important;
+    height: 14px !important;
+    cursor: pointer !important;
+}
+
+.auth-card .flex-between a {
+    color: var(--wine-muted) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
+.auth-card .flex-between a:hover {
+    color: var(--wine) !important;
+}
+
+/* ══════════════════════════════════════
+   SIGN IN BUTTON
+══════════════════════════════════════ */
+.auth-card .btn-primary {
+    background: var(--wine) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 13px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    font-family: 'DM Sans', sans-serif !important;
+    letter-spacing: 0.3px !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease !important;
+    box-shadow: 0 4px 14px rgba(114, 32, 54, 0.25) !important;
+}
+.auth-card .btn-primary:hover {
+    background: var(--wine-soft) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(114, 32, 54, 0.32) !important;
+}
+.auth-card .btn-primary:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 8px rgba(114, 32, 54, 0.2) !important;
+}
+
+/* ══════════════════════════════════════
+   FOOTER — sign up link
+══════════════════════════════════════ */
+.auth-footer {
+    margin-top: 22px !important;
+    font-size: 13.5px !important;
+    color: var(--text-muted) !important;
+    text-align: center !important;
+}
+.auth-footer a {
+    color: var(--wine) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
+.auth-footer a:hover {
+    color: var(--wine-soft) !important;
+}
+
+/* ══════════════════════════════════════
+   ERROR ALERT
+══════════════════════════════════════ */
+.auth-card .alert-danger {
+    background: var(--wine-light) !important;
+    border: 1px solid rgba(114, 32, 54, 0.2) !important;
+    color: var(--wine) !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+}
+
+/* ══════════════════════════════════════
+   MOBILE
+══════════════════════════════════════ */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 32px 24px !important;
+        border-radius: 16px !important;
+    }
+}
+
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode {
+    background: #1a1a1a !important;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(114, 32, 54, 0.1) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(196, 168, 130, 0.06) 0%, transparent 55%) !important;
+}
+
+body.dark-mode .auth-card {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+
+body.dark-mode .auth-card h2 {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-card > form > p,
+body.dark-mode .auth-card > p {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .auth-card .input-group label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .auth-card .input-control {
+    background: #2e2e2e !important;
+    color: #f0f0f0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .auth-card .input-control::placeholder {
+    color: #666666 !important;
+}
+
+body.dark-mode .auth-card .input-control:focus {
+    background: #333333 !important;
+    border-color: var(--wine-muted) !important;
+}
+
+body.dark-mode .auth-card .input-control:-webkit-autofill,
+body.dark-mode .auth-card .input-control:-webkit-autofill:hover,
+body.dark-mode .auth-card .input-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 999px #2e2e2e inset !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-divider {
+    border-color: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .auth-card .flex-between label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .auth-card .flex-between a {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .auth-card .flex-between a:hover {
+    color: #ffffff !important;
+}
+
+body.dark-mode .auth-footer {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .auth-footer a {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .auth-footer a:hover {
+    color: #ffffff !important;
+}
+
+body.dark-mode .auth-card .alert-danger {
+    background: rgba(114, 32, 54, 0.2) !important;
+    border-color: rgba(114, 32, 54, 0.4) !important;
+    color: #e8a0b0 !important;
+}
+body.dark-mode .auth-card .brand img {
+    filter: brightness(1.8) contrast(1.1) !important;
+}

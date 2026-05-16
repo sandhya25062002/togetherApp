@@ -1,0 +1,238 @@
+Flask : Flask is a web framework which is used to develope web application
+        using of python.
+
+        but small level web application we can build.
+
+Django : Django is a most powerfull web framework of python. Using of of 
+        django web framework we can build high level application.
+
+-----------------------------------------------------------------
+
+Using of Django web framework we can build web application faster and 
+easiest ways
+
+Django follows MVT Architecture
+
+MVT stands for Model, View, Templates
+
+-----------------------------------------------------------------
+Django Architecture : 
+
+1) Model : (Database layer)
+
+        Model which is handle Database level
+        which is contain all kind of data related to web application.
+
+        e.g insta post application.
+
+            Model contain information regarding post field
+
+2) View : (Logic / Business Logic layer)
+
+        Views handle Business logic regarding web application.
+
+        e.g 
+
+            add functionality to post, upload, delete, view and many more.
+
+3) Templates : (Presentation layer)
+
+        In templates we perform mainly handle persentation of application.
+
+        in a web page format
+
+        e.g post insert webpage, post view webpage etc.
+
+---------------------------------------------------------------
+Virtualenv : Virtualenv provide same project creation files the main resource
+            of python.
+
+        pip : python index package
+
+            pip is a package manager, using of pip command we can install
+            3rd party pcakge io our project
+
+            __init__.py : this file is a blank file which is represent any
+                folder as a package.
+step 1 :
+        # pip install virtualenv 
+
+step 2: create virtual env 
+        # python -m venv <envname>
+
+step 3 : activate your env
+        # cd <envname>
+        # Scripts\activate
+        or 
+        # Source\bin\activate (for mac or linux or ubantu)
+
+step 4 : create django project
+
+    # cd ..
+    # pip install django
+    # django-admin startproject <projectname>
+
+step 5 :create application inside the project level
+
+    Note : there are 2 folder for project level
+
+    Insta (OuterLevel)
+        -> which contain project configuration
+        Insta(Inner Level)
+
+        -> which contain inner functionality of project like 
+        url dispatcher, settings.py, wsgi(deployement purpose) , 
+        wsgi : web server gateway interface
+        asgi : async server gateway interface(for server gateway purpose) etc.
+
+step 6: create app inside the project level
+
+  # python manage.py startapp <appname>
+
+step 7: run your server
+
+  # python manage.py runserver
+
+step 8: (optional) migrate inbuilt databases
+
+# python manage.py migrate
+
+step 9:python manage.py runserver
+
+====================================================
+====================================================
+
+open existing project
+
+step 1: go inside env and open cmd
+
+    # cd myenv
+
+step 2 : activate your env
+
+   # scripts\activate
+
+step 3 : go back from env
+
+  # cd..
+
+step 4 : go inside the project
+
+  # cd <projectname>
+
+step 5 : run server
+
+ # python manage.py runserver
+
+=======================================================
+django provides inbuilt Admin panel ::::
+
+     # python manage.py createsuperuser
+
+Username (leave blank to use '__sandhya'): admin21
+Email address: admin21@gmail.com
+Password:
+Password (again):
+
+Superuser created successfully.
+
+==============================================================
+Next we have to configure application inside the project level in settings.py
+
+setting.py
+
+INSTALLED_APPS = [
+     .
+     .
+     "myapp"
+
+]
+
+---------------------------------------------------------------
+
+copy "url.py" file from project level and paste at (app level)
+
+project level :::::
+
+    urls.py
+      |
+      V 
+
+http://127.0.0.1:8000/admin/  -> admin   
+   
+
+http://127.0.0.1:8000/myapp/  -> now, we will move into myapp.urls
+
+         app level :::
+
+              urls.py
+                 |
+                 |
+                 V 
+
+        http://127.0.0.1:8000/myapp/<path>
+
+        e.g.
+
+        http://127.0.0.1:8000/myapp/home/
+
+=====================================================================
+create folder inside the app level
+
+     -> appname
+          -> templates
+                  -> appname(same name as app)  
+
+                          |
+                          V 
+                         index.html
+                         about.html
+                         ....
+==========================================================================
+views.py ::::
+ 
+def home(request):
+     return render(request,"myapp/index.html")
+
+==========================================================================
+create one more urls
+
+urls.py (app level) ::::
+
+urlpatterns = [
+
+   path('about/', views.about, name='aboutpage'),
+]
+
+==========================================================================
+views.py 
+
+create "about" view
+
+def about(request):
+    return render(request,"myapp/about.html")
+
+==========================================================================
+Link multiple  Views or urls
+
+inside the idex.html file
+
+<h1>Click here for <a href="{% url 'aboutpage' %}"> About us </a> </h1>
+
+{% url 'urlname' %}
+
+jinja template
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+    

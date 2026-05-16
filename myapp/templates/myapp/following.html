@@ -1,0 +1,138 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Following</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/following.css' %}"/>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+
+    <div class="app-container" style="grid-template-columns: 260px 1fr;">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house"></i><span>Home</span></a>
+                <a href="{% url 'search' %}" class="nav-item"><i class="ph ph-compass"></i><span>Explore</span></a>
+                <a href="{% url 'reels' %}" class="nav-item"><i class="ph ph-video-camera"></i><span>Reels</span></a>
+                <a href="{% url 'chat-screen'%}" class="nav-item"><i class="ph ph-chat-circle-text"></i><span>Messages</span></a>
+                <a href="{% url 'notification' %}" class="nav-item"><i class="ph ph-bell"></i><span>Notifications</span></a>
+                <a href="{% url 'create-post' %}" class="nav-item"><i class="ph ph-plus-square"></i><span>Create</span></a>
+                <a href="{% url 'profile' %}" class="nav-item active"><i class="ph-fill ph-user"></i><span>Profile</span></a>
+                <a href="{% url 'settings' %}" class="nav-item"><i class="ph ph-gear"></i><span>Settings</span></a>
+                <a href="{% url 'logout' %}" class="nav-item"><i class="ph ph-sign-out"></i><span>Logout</span></a>
+            </div>
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{ uid.profile_pic.url }}" alt="User" />
+                <div class="info">
+                    <h4>{{ uid.username }}</h4>
+                    <p>@{{ uid.name }}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="follow-page-wrapper">
+                <div class="follow-panel">
+
+                    <!-- Panel Header -->
+                    <div class="panel-header">
+                        <div class="panel-header-spacer"></div>
+                        <h2>Following</h2>
+                        <a href="{% url 'profile' %}" class="panel-close-btn" title="Back to profile">
+                            <i class="ph ph-x"></i>
+                        </a>
+                    </div>
+
+                    <!-- Search -->
+                    <form method="get">
+                     <div class="panel-search">
+                        <div class="panel-search-input">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" name="q"  id="following-search" placeholder="Search Following" oninput="filterFollowing()">
+                        </div>
+                    </div>
+                    </form>
+
+                    <!-- Following List -->
+                    <div class="follow-list" id="following-list">
+
+                        {% for user in users %}
+                        <div class="follow-user-row">
+                            <div class="follow-user-info">
+                             <a href="{% url 'user-profile' pk=user.id %}" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+                                <img class="follow-avatar" src="{{ user.profile_pic.url }}" alt="{{ user.username }}">
+                                <div class="follow-user-text">
+                                    <h4>{{ user.username }}</h4>
+                                    <p>{{ user.name }}</p>
+                                </div>
+                            </a>    
+                            </div>
+
+                            {% if user.id in my_following %}
+                                <a href="{% url 'follow_unfollow' pk=user.id %}" class="follow-action-btn btn-following">Following</a>
+                            {% else %}
+                                <a href="{% url 'follow_unfollow' pk=user.id %}" class="follow-action-btn btn-unfollowed">Follow</a>
+                            {% endif %}
+                        </div>
+                        {% empty %}
+                        <div class="no-results" style="display:block;">
+                            <i class="ph ph-users"></i>
+                            <p>You are not following anyone yet</p>
+                        </div>
+                        {% endfor %}
+
+                        <!-- No results (search) -->
+                        <div class="no-results" id="no-results">
+                            <i class="ph ph-users"></i>
+                            <p>No following found</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house" style="font-size:24px;"></i></a>
+            <a href="explore.html" class="nav-item"><i class="ph ph-compass" style="font-size:24px;"></i></a>
+            <a href="{% url 'create-post' %}" class="nav-item"><i class="ph ph-plus-square" style="font-size:24px;"></i></a>
+            <a href="messages.html" class="nav-item"><i class="ph ph-chat-circle-text" style="font-size:24px;"></i></a>
+            <a href="{% url 'profile' %}" class="nav-item active">
+                <img src="{{ uid.profile_pic.url }}"
+                    style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid var(--text-main);">
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        function filterFollowing() {
+            const query = document.getElementById('following-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#following-list .follow-user-row');
+            let visible = 0;
+            rows.forEach(row => {
+                const name = row.querySelector('h4').textContent.toLowerCase();
+                const sub = row.querySelector('p').textContent.toLowerCase();
+                if (name.includes(query) || sub.includes(query)) {
+                    row.style.display = '';
+                    visible++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+        }
+    </script>
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

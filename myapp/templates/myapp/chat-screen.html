@@ -1,0 +1,182 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Messages</title>
+
+    <link rel="stylesheet" href="{% static 'myapp/css/chatscreen.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+ 
+  <div class="chat-page-wrapper">
+
+    <!-- ════════════════════════════
+         PANEL 1 — SIDEBAR NAVBAR
+    ════════════════════════════ -->
+    <nav class="chat-navbar">
+
+      <!-- LOGO -->
+      <a href="{% url 'home' %}" class="nav-logo">
+        <i class="ph ph-infinity"></i>
+        <span>Together</span>
+      </a>
+
+      <!-- NAV LINKS -->
+      <a href="{% url 'home' %}" class="nav-item">
+        <i class="ph-fill ph-house"></i>
+        <span>Home</span>
+      </a>
+
+      <a href="{% url 'search' %}" class="nav-item">
+        <i class="ph ph-compass"></i>
+        <span>Explore</span>
+      </a>
+
+      <a href="{% url 'reels' %}" class="nav-item">
+        <i class="ph ph-video-camera"></i>
+        <span>Reels</span>
+      </a>
+
+      <a href="{% url 'chat-screen' %}" class="nav-item active">
+        <i class="ph ph-chat-circle-text"></i>
+        <span>Messages</span>
+      </a>
+
+      <a href="{% url 'notification' %}" class="nav-item">
+        <i class="ph ph-bell"></i>
+        <span>Notifications</span>
+      </a>
+
+      <a href="{% url 'create-post' %}" class="nav-item">
+        <i class="ph ph-plus-square"></i>
+        <span>Create Post</span>
+      </a>
+
+      <a href="{% url 'profile' %}" class="nav-item">
+        <i class="ph ph-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a href="{% url 'settings' %}" class="nav-item">
+        <i class="ph ph-gear"></i>
+        <span>Settings</span>
+      </a>
+
+      <a href="{% url 'logout' %}" class="nav-item">
+        <i class="ph ph-sign-out"></i>
+        <span>Logout</span>
+      </a>
+
+      <div class="nav-spacer"></div>
+
+      <!-- PROFILE ROW — bilkul neeche -->
+      <a href="{% url 'profile' %}" class="nav-profile-row">
+        <img src="{{ uid.profile_pic.url }}" alt="profile">
+        <div>
+          <div class="nav-profile-name">{{ uid.username }}</div>
+          <div class="nav-profile-handle">@{{ uid.username }}</div>
+        </div>
+      </a>
+
+    </nav>
+
+    <!-- ════════════════════════════
+         PANEL 2 — CHAT LIST
+    ════════════════════════════ -->
+    <div class="chat-list">
+      <div class="chat-list-header">
+        <h3>Messages</h3>
+        <button class="new-chat-btn">
+          <i class="ph ph-note-pencil"></i>
+        </button>
+      </div>
+
+      {% for user in following_users %}
+      <a href="{% url 'chat-screen' pk=user.id %}" style="text-decoration:none;">
+        <div class="chat-item {% if receiver and receiver.id == user.id %}active{% endif %}">
+          <img src="{{ user.profile_pic.url }}">
+          <div class="chat-info">
+            <h4>{{ user.username }}</h4>
+            <p>{{ user.name }}</p>
+          </div>
+          <div style="margin-left:auto; font-size:11px; color:var(--text-muted); flex-shrink:0;">
+            Yesterday
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- ════════════════════════════
+         PANEL 3 — CHAT WINDOW
+    ════════════════════════════ -->
+    {% if receiver %}
+    <div class="chat-window">
+
+      <div class="chat-window-header">
+        <div class="post-user">
+          <img src="{{ receiver.profile_pic.url }}">
+          <div>
+            <h4>{{ receiver.username }}</h4>
+            <p>Active now</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:4px;">
+          <button><i class="ph ph-phone"></i></button>
+          <button><i class="ph ph-video-camera"></i></button>
+          <button><i class="ph ph-info" style="color:var(--text-muted);"></i></button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        {% if messages %}
+          {% for msg in messages %}
+            {% if msg.sender_id.id == uid.id %}
+            <div class="message sent">{{ msg.text_message }}</div>
+            {% else %}
+            <div class="message received">{{ msg.text_message }}</div>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+        <div class="chat-empty">
+          <i class="ph ph-chat-circle-dots"></i>
+          <h3>No Messages Yet</h3>
+          <p>Say hi! 👋</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="chat-input-area">
+        <form method="POST" action="{% url 'send-message' pk=receiver.id %}">
+          {% csrf_token %}
+          <button type="button" class="emoji-btn">
+            <i class="ph ph-smiley"></i>
+          </button>
+          <input type="text" name="text_message" placeholder="Type a message..." autocomplete="off">
+          <button type="submit" class="send-btn">
+            <i class="ph-fill ph-paper-plane-right"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    {% else %}
+    <div class="chat-empty">
+      <i class="ph ph-chat-circle-dots"></i>
+      <h3>No Conversation Selected</h3>
+      <p>Choose a friend from the list to start chatting 💬</p>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <script src="{% static 'myapp/js/script.js' %}"></script>
+  <script>
+    const chatBox = document.getElementById('chatMessages');
+    if (chatBox) chatBox.scrollTop = chatBox.scrollHeight;
+  </script>
+</body>
+</html>

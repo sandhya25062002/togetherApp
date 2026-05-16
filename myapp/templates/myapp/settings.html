@@ -1,0 +1,490 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Settings</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/settings.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="app-container" style="grid-template-columns: 260px 1fr;">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item">
+                    <i class="ph ph-house"></i><span>Home</span>
+                </a>
+                <a href="{% url 'search' %}" class="nav-item">
+                    <i class="ph ph-compass"></i><span>Explore</span>
+                </a>
+                <a href="{% url 'reels' %}" class="nav-item">
+                    <i class="ph ph-video-camera"></i><span>Reels</span>
+                </a>
+                <a href="{% url 'chat-screen' %}" class="nav-item">
+                    <i class="ph ph-chat-circle-text"></i><span>Messages</span>
+                </a>
+                <a href="{% url 'notification' %}" class="nav-item">
+                    <i class="ph ph-bell"></i><span>Notifications</span>
+                </a>
+                <a href="{% url 'create-post' %}" class="nav-item">
+                    <i class="ph ph-plus-square"></i><span>Create</span>
+                </a>
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="ph ph-user"></i><span>Profile</span>
+                </a>
+                <a href="{% url 'settings' %}" class="nav-item active">
+                    <i class="ph-fill ph-gear"></i><span>Settings</span>
+                </a>
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="ph ph-sign-out"></i><span>Logout</span>
+                </a>
+            </div>
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{ uid.profile_pic.url }}" alt="User">
+                <div class="info">
+                    <h4>{{ uid.username }}</h4>
+                    <p>@{{ uid.name }}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" style="align-items: flex-start; padding-top: 0;">
+            <div class="settings-wrapper">
+
+                <!-- Settings Nav -->
+                <nav class="settings-nav">
+                    <div class="settings-nav-item active" data-tab="account">
+                        <i class="ph ph-user-circle"></i>
+                        <span>Account</span>
+                    </div>
+                    <div class="settings-nav-item" data-tab="privacy">
+                        <i class="ph ph-lock"></i>
+                        <span>Privacy</span>
+                    </div>
+                    <div class="settings-nav-item" data-tab="notifications">
+                        <i class="ph ph-bell"></i>
+                        <span>Notifications</span>
+                    </div>
+                    <div class="settings-nav-item" data-tab="appearance">
+                        <i class="ph ph-paint-brush"></i>
+                        <span>Appearance</span>
+                    </div>
+                    <div class="settings-nav-item" data-tab="security">
+                        <i class="ph ph-shield-check"></i>
+                        <span>Security</span>
+                    </div>
+                </nav>
+
+                <!-- ══ PANELS ══ -->
+                <div class="settings-panels" style="min-width: 0;">
+
+                    <!-- ACCOUNT -->
+                    <div class="settings-panel card active" id="tab-account">
+                        <h2 class="settings-section-title">
+                            <i class="ph ph-user-circle"></i> Account Settings
+                        </h2>
+
+                        <div class="avatar-section">
+                            <div class="avatar-wrap">
+                                <img src="{{ uid.profile_pic.url }}" alt="{{ uid.username }}">
+                                <button class="avatar-edit-btn"><i class="ph ph-pencil"></i></button>
+                            </div>
+                            <div class="avatar-info">
+                                <h4>{{ uid.username }}</h4>
+                                <p>@{{ uid.name }}</p>
+                                <button class="btn-text">Change profile photo</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Personal Details</p>
+                            <div class="settings-form">
+                            <!-- First Name / Last Name -->
+                          <div class="input-row">
+                           <div class="input-group">
+                            <label>First Name</label>
+                            <input type="text" class="input-control" placeholder="First name" value="{{ uid.username }}">
+                         </div>
+                       <div class="input-group">
+                         <label>Last Name</label>
+                        <input type="text" class="input-control" placeholder="Last name" value="{{ uid.name|default:'' }}">
+                        </div>
+                       </div>
+
+                        <!-- Username -->
+                        <div class="input-group">
+                       <label>Username</label>
+                       <input type="text" class="input-control" value="{{ uid.username }}">
+                       </div>
+
+                      <!-- Email -->
+                      <div class="input-group">
+                      <label>Email Address</label>
+                      <input type="email" class="input-control" value="{{ uid.email|default:'' }}" placeholder="your@email.com">
+                     </div>
+
+                   <!-- Phone -->
+                   <div class="input-group">
+                  <label>Phone Number</label>
+                  <input type="text" class="input-control" value="{{ uid.phone|default:'' }}" placeholder="+91 00000 00000">
+                  </div>
+
+              <!-- Bio -->
+                <div class="input-group">
+                <label>Bio</label>
+                <textarea class="input-control" rows="3" placeholder="Write something about yourself...">{{ uid.bio|default:'' }}</textarea>
+            </div>
+                </div>
+                    </div>
+
+                        <div class="settings-save-bar">
+                            <button class="btn-cancel">Discard</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <!-- PRIVACY -->
+                    <div class="settings-panel card" id="tab-privacy">
+                        <h2 class="settings-section-title">
+                            <i class="ph ph-lock"></i> Privacy
+                        </h2>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Account Visibility</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Private Account</h4>
+                                    <p>Only people you approve can see your photos and videos.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Activity Status</h4>
+                                    <p>Let people you follow see when you were last active.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Show in Suggestions</h4>
+                                    <p>Allow Together to suggest your profile to others.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Interactions</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Allow Comments</h4>
+                                    <p>Let people comment on your posts.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Message Requests</h4>
+                                    <p>People not following you can send message requests.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Hide Like Counts</h4>
+                                    <p>Others won't see the number of likes on your posts.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NOTIFICATIONS -->
+                    <div class="settings-panel card" id="tab-notifications">
+                        <h2 class="settings-section-title">
+                            <i class="ph ph-bell"></i> Notifications
+                        </h2>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Push Notifications</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Likes <span class="notif-badge on">On</span></h4>
+                                    <p>When someone likes your post.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Comments <span class="notif-badge on">On</span></h4>
+                                    <p>When someone comments on your post.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>New Followers <span class="notif-badge on">On</span></h4>
+                                    <p>When someone starts following you.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Direct Messages <span class="notif-badge on">On</span></h4>
+                                    <p>When you receive a new message.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Email Notifications</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Weekly Digest</h4>
+                                    <p>A weekly summary of your activity.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Product Updates</h4>
+                                    <p>News and announcements from Together.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- APPEARANCE -->
+                    <div class="settings-panel card" id="tab-appearance">
+                        <h2 class="settings-section-title">
+                            <i class="ph ph-paint-brush"></i> Appearance
+                        </h2>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Theme</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Dark Mode</h4>
+                                    <p>Switch between light and dark interface.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle"><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Accent Colour</p>
+                            <div class="theme-options">
+                                <div class="theme-swatch swatch-beige selected" title="Warm Beige"></div>
+                                <div class="theme-swatch swatch-wine"  title="Deep Wine"></div>
+                                <div class="theme-swatch swatch-dark"  title="Dark Cocoa"></div>
+                                <div class="theme-swatch swatch-rose"  title="Dusty Rose"></div>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Feed</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Reduce Motion</h4>
+                                    <p>Minimise animations across the app.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Autoplay Videos</h4>
+                                    <p>Automatically play videos in your feed.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECURITY -->
+                    <div class="settings-panel card" id="tab-security">
+                        <h2 class="settings-section-title">
+                            <i class="ph ph-shield-check"></i> Security
+                        </h2>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Change Password</p>
+                            <div class="settings-form">
+                                <div class="input-group">
+                                    <label>Current Password</label>
+                                    <input type="password" class="input-control" placeholder="••••••••">
+                                </div>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label>New Password</label>
+                                        <input type="password" class="input-control" placeholder="••••••••">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Confirm Password</label>
+                                        <input type="password" class="input-control" placeholder="••••••••">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-save-bar">
+                                <button class="btn-cancel">Cancel</button>
+                                <button class="btn btn-primary">Update Password</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Two-Factor Authentication</p>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Enable 2FA</h4>
+                                    <p>Add an extra layer of security to your account.</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox"><span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Linked Accounts</p>
+                            <div class="linked-account-item">
+                                <div class="linked-account-left">
+                                    <div class="linked-icon google"><i class="ph ph-google-logo"></i></div>
+                                    <div>
+                                        <h4>Google</h4>
+                                        <p>Not connected</p>
+                                    </div>
+                                </div>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                            <div class="linked-account-item">
+                                <div class="linked-account-left">
+                                    <div class="linked-icon twitter"><i class="ph ph-twitter-logo"></i></div>
+                                    <div>
+                                        <h4>Twitter / X</h4>
+                                        <p>Not connected</p>
+                                    </div>
+                                </div>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <p class="setting-group-label">Danger Zone</p>
+                            <div class="danger-zone">
+                                <h4>Delete Account</h4>
+                                <p>Permanently delete your Together account and all your data. This action cannot be undone.</p>
+                                <button class="btn-danger">Delete My Account</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="ph ph-house" style="font-size:24px;"></i>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <i class="ph ph-compass" style="font-size:24px;"></i>
+            </a>
+            <a href="{% url 'create-post' %}" class="nav-item">
+                <i class="ph ph-plus-square" style="font-size:24px;"></i>
+            </a>
+            <a href="{% url 'chat-screen' %}" class="nav-item">
+                <i class="ph ph-chat-circle-text" style="font-size:24px;"></i>
+            </a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <img src="{{ uid.profile_pic.url }}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+    <script>
+        // Tab switching
+        document.querySelectorAll('.settings-nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.settings-nav-item').forEach(n => n.classList.remove('active'));
+                document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+                item.classList.add('active');
+                document.getElementById('tab-' + item.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Swatch selection
+        document.querySelectorAll('.theme-swatch').forEach(sw => {
+            sw.addEventListener('click', () => {
+                document.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('selected'));
+                sw.classList.add('selected');
+            });
+        });
+
+
+        // Dark Mode Toggle
+              const darkToggle = document.getElementById('darkModeToggle');
+
+        
+         if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+        darkToggle.checked = true;
+}
+
+darkToggle.addEventListener('change', () => {
+    if (darkToggle.checked) {
+        document.body.classList.add('dark-mode');
+        localStorage.setItem('darkMode', 'true');
+    } else {
+        document.body.classList.remove('dark-mode');
+        localStorage.setItem('darkMode', 'false');
+    }
+});
+    </script>
+
+</body>
+</html>

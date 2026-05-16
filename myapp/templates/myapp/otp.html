@@ -1,0 +1,106 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Verify OTP</title>
+    <meta name="description" content="Enter the OTP sent to your email to verify your account.">
+    <link rel="stylesheet" href="{% static 'myapp/css/otp.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+
+            <!-- Brand -->
+            <a href="/" class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </a>
+            <div class="brand-divider"></div>
+
+            <!-- Icon Badge -->
+            <div class="auth-icon-badge">
+                <i class="ph ph-envelope-open"></i>
+            </div>
+
+            <h2>Verify your account</h2>
+            <p>Enter the 6-digit code sent to your email address.</p>
+
+            <form action="{% url 'otp-verification' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="email" value="{{ email }}">
+
+                <div class="otp-inputs">
+                    <input type="text" name="otp1" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="otp2" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="otp3" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="otp4" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="otp5" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="otp6" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Verify OTP</button>
+            </form>
+
+            <!-- Timer -->
+            <div class="auth-footer" style="margin-top:10px;">
+                Code expires in <span id="timer">30s</span>
+            </div>
+
+            <!-- Resend -->
+            <div class="auth-footer">
+                Didn't receive the code?
+                <a href="#" id="resend-btn" style="color:#ccc; pointer-events:none;">Resend Code</a>
+            </div>
+
+            <!-- Back -->
+            <div class="auth-footer" style="margin-top:14px;">
+                <a href="{% url 'login' %}" style="color:var(--text-muted); font-size:13px; font-weight:400;">← Back to Sign in</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll(".otp-input");
+        const timerEl = document.getElementById("timer");
+        const resendBtn = document.getElementById("resend-btn");
+        const submitBtn = document.querySelector(".btn.btn-primary");
+
+        // Auto-focus + auto-advance
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", () => {
+                input.value = input.value.replace(/[^0-9]/g, "");
+                if (input.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && input.value === "" && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Countdown timer
+        let seconds = 30;
+        const countdown = setInterval(() => {
+            seconds--;
+            timerEl.textContent = seconds + "s";
+
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                inputs.forEach(inp => inp.disabled = true);
+                submitBtn.disabled = true;
+                timerEl.textContent = "Expired";
+                timerEl.style.color = "#e05050";
+                resendBtn.style.color = "var(--wine)";
+                resendBtn.style.pointerEvents = "auto";
+                resendBtn.href = "{% url 'forgot-password' %}";
+            }
+        }, 1000);
+    </script>
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

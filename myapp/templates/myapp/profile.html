@@ -1,0 +1,178 @@
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Together | Profile</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}" />
+     <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}" />
+    <link rel="stylesheet" href="{% static 'myapp/css/profile.css' %}"/>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  </head>
+  <body>
+
+
+    <div class="profile-page-container">
+      <!-- Left Sidebar -->
+      <nav class="sidebar">
+        <div class="brand">
+          <i class="ph ph-infinity"></i>
+          <span>Together</span>
+        </div>
+        <div class="nav-links">
+          <a href="{% url 'home' %}" class="nav-item">
+            <i class="ph ph-house"></i><span>Home</span>
+          </a>
+          <a href="{% url 'search' %}" class="nav-item">
+            <i class="ph ph-compass"></i><span>Explore</span>
+          </a>
+          <a href="{% url 'reels' %}" class="nav-item">
+            <i class="ph ph-video-camera"></i><span>Reels</span>
+          </a>
+          <a href="{% url 'chat-screen' %}" class="nav-item">
+            <i class="ph ph-chat-circle-text"></i><span>Messages</span>
+          </a>
+          <a href="{% url 'notification' %}" class="nav-item">
+            <i class="ph ph-bell"></i><span>Notifications</span>
+          </a>
+          <a href="{% url 'create-post' %}" class="nav-item">
+            <i class="ph ph-plus-square"></i><span>Create</span>
+          </a>
+          <a href="{% url 'profile' %}" class="nav-item active">
+            <i class="ph-fill ph-user"></i><span>Profile</span>
+          </a>
+          <a href="{% url 'settings' %}" class="nav-item">
+            <i class="ph ph-gear"></i><span>Settings</span>
+          </a>
+          <a href="{% url 'logout' %}" class="nav-item">
+            <i class="ph ph-sign-out"></i><span>Logout</span>
+          </a>
+        </div>
+        <a href="{% url 'profile' %}" class="user-profile-sm">
+          <img src="{{uid.profile_pic.url}}" alt="User" />
+          <div class="info">
+            <h4>{{uid.username}}</h4>
+            <p>@{{uid.name}}</p>
+          </div>
+        </a>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content" style="padding-bottom: 60px;">
+        <div class="profile-wrapper">
+
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <div class="profile-avatar-wrap">
+              <img src="{{uid.profile_pic.url}}" alt="Profile" class="profile-avatar" />
+            </div>
+
+            <div class="profile-info">
+              <!-- Row 1: username + action buttons -->
+              <div class="profile-info-top">
+                <h2>{{uid.username}}</h2>
+                <a href="{% url 'edit-profile' %}" class="profile-btn">Edit Profile</a>
+                <a href="#" class="profile-btn">View Archive</a>
+                <a href="{% url 'settings' %}" class="profile-icon-btn">
+                  <i class="ph ph-gear"></i>
+                </a>
+              </div>
+
+              <!-- Row 2: stats -->
+              <div class="profile-stats">
+    
+                <span><strong>{{count_post}}</strong> posts</span>
+              <a href="{% url 'followers' %}" style="text-decoration:none; color:var(--text-main);"><span><strong>{{count_followers}}</strong> followers</span></a>
+              
+               <a href="{% url 'following' %}" style="text-decoration:none; color:var(--text-main);"><span><strong>{{count_following}}</strong> following</span></a>
+              </div>
+
+
+
+              <!-- Row 3: bio -->
+              <div class="profile-bio">
+                <strong>{{uid.name}}</strong>
+                <span>{{uid.bio}}</span>
+                <span>{{uid.description}}</span>
+                {% if uid.link %}
+                <a href="#"><i class="ph ph-link"></i> {{uid.link}}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="profile-highlights">
+            <a href="#" class="highlight-item">
+              <div class="highlight-add">
+                <i class="ph ph-plus"></i>
+              </div>
+              <span>New</span>
+            </a>
+            <div class="highlight-item">
+              <div class="highlight-ring">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" />
+              </div>
+              <span>Travel</span>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-ring">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100" />
+              </div>
+              <span>Work</span>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="profile-tabs">
+            <div class="profile-tab active">
+              <i class="ph-fill ph-squares-four"></i> Posts
+            </div>
+            <div class="profile-tab">
+              <i class="ph ph-bookmark-simple"></i> Saved
+            </div>
+            <div class="profile-tab">
+              <i class="ph ph-user-square"></i> Tagged
+            </div>
+          </div>
+
+          <!-- Posts Grid -->
+          <div class="profile-grid">
+            {% for post in myPost %}
+             <a href="{% url 'post-view' post.pk %}" class="profile-grid-item">
+              <img src="{{post.image.url}}" alt="Post" />
+              <div class="profile-grid-overlay">
+                <span><i class="ph-fill ph-heart"></i>{{ post.liked_post.count }}</span>
+                <span><i class="ph-fill ph-chat-circle"></i>{{ post.comments.count}}</span>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+
+        </div><!-- /profile-wrapper -->
+      </main>
+
+      <!-- Mobile Bottom Nav -->
+      <nav class="mobile-nav">
+        <a href="{% url 'home' %}" class="nav-item">
+          <i class="ph ph-house" style="font-size:24px"></i>
+        </a>
+        <a href="explore.html" class="nav-item">
+          <i class="ph ph-compass" style="font-size:24px"></i>
+        </a>
+        <a href="create.html" class="nav-item">
+          <i class="ph ph-plus-square" style="font-size:24px"></i>
+        </a>
+        <a href="messages.html" class="nav-item">
+          <i class="ph ph-chat-circle-text" style="font-size:24px"></i>
+        </a>
+        <a href="{% url 'profile' %}" class="nav-item active">
+          <img src="{{uid.profile_pic.url}}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid var(--text-main);" />
+        </a>
+      </nav>
+    </div>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+  </body>
+</html>

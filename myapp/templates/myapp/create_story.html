@@ -1,0 +1,306 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Create Story</title>
+    <meta name="description" content="Create and share a new story on Together.">
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/create-story.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="cs-page">
+        <!-- Sidebar -->
+        <nav class="cs-sidebar">
+            <div class="brand"><i class="ph ph-infinity"></i><span>Together</span></div>
+            <div class="cs-nav">
+                <a href="{% url 'home' %}"><i class="ph ph-house"></i><span>Home</span></a>
+                <a href="{% url 'search' %}"><i class="ph ph-compass"></i><span>Explore</span></a>
+                <a href="{% url 'reels' %}"><i class="ph ph-video-camera"></i><span>Reels</span></a>
+                <a href="{% url 'chat-screen'%}"><i class="ph ph-chat-circle-text"></i><span>Messages</span></a>
+                <a href="{% url 'notification' %}"><i class="ph ph-bell"></i><span>Notifications</span></a>
+                <a href="{% url 'create-post' %}"><i class="ph ph-plus-square"></i><span>Create</span></a>
+                <a href="{% url 'profile' %}"><i class="ph ph-user"></i><span>Profile</span></a>
+                <a href="{% url 'settings' %}"><i class="ph ph-gear"></i><span>Settings</span></a>
+                <a href="{% url 'logout' %}" class="nav-item"><i class="ph ph-sign-out"></i><span>Logout</span></a>
+            </div>
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{ uid.profile_pic.url }}" alt="User" />
+                <div class="info">
+                    <h4>{{ uid.username }}</h4>
+                    <p>@{{ uid.name }}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Editor Area -->
+        <div class="cs-editor">
+            <a href="{% url 'home' %}" class="cs-close" title="Close"><i class="ph ph-x"></i></a>
+
+            <!-- Phone Preview -->
+            <div class="cs-phone-wrapper">
+                <div class="cs-phone">
+                    <div class="cs-phone-inner" id="drop-zone">
+                        <div id="bg-layer2"></div>
+                        
+                        <div class="cs-phone-top-bar">
+                            <div class="segment"></div>
+                        </div>
+                        <div class="cs-phone-header">
+                            <img src="{{ uid.profile_pic.url }}" alt="{{ uid.username }}">
+                            <span>{{ uid.username }}</span>
+                            <span class="time">Just now</span>
+                        </div>
+
+                        <div class="cs-placeholder" id="ph">
+                          <i class="ph ph-plus"></i>
+                          <h3>Upload Here</h3>
+                          <p>Click or drag your photo/video</p>
+                        </div>
+                        
+                        <img id="pimg" alt="Preview">
+                        <video id="pvid" autoplay muted loop playsinline></video>
+                        <div class="cs-text-overlay"><span id="otxt"></span></div>
+
+                        <!-- Music badge on preview -->
+                        <div class="cs-music-badge" id="music-badge">
+                            <div class="cs-music-badge-inner">
+                                <i class="ph ph-vinyl-record"></i>
+                                <span id="music-badge-name">Music added</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Panel — Django Form -->
+            <form method="POST" enctype="multipart/form-data" id="story-form">
+                {% csrf_token %}
+
+                <!-- Show Django form errors if any -->
+                {% if form.errors %}
+                <div class="django-errors">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <span>{{ field.label }}: {{ error }}</span>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="cs-tools">
+                    <div class="cs-tools-header"><i class="ph ph-magic-wand"></i> Customize Story</div>
+
+                    <!-- Image / Video Upload (hidden, triggered by phone click) -->
+                   <input type="file" id="image-input" name="image" accept="image/*" hidden>
+                   <input type="file" id="video-input" name="video" accept="video/*" hidden>
+
+                    <!-- Media Toggle -->
+                    <div class="cs-tool-group">
+                        <div class="cs-tool-label">Media</div>
+                        <div class="cs-aud-grid">
+                            <div class="cs-aud-btn sel" id="btn-img" onclick="triggerMedia('image')">
+                                <i class="ph ph-image"></i>
+                                <span>Photo</span>
+                            </div>
+                            <div class="cs-aud-btn" id="btn-vid" onclick="triggerMedia('video')">
+                                <i class="ph ph-video-camera"></i>
+                                <span>Video</span>
+                            </div>
+                        </div>
+                        <div class="cs-error" id="media-error">Please select an image or video.</div>
+                    </div>
+
+                    <!-- Caption -->
+                    <div class="cs-tool-group">
+                        <div class="cs-tool-label">Caption</div>
+                        <textarea class="cs-textarea" id="caption-field" name="caption" placeholder="Write a caption..." maxlength="500">{{ form.caption.value|default:'' }}</textarea>
+                        <div class="cs-charcount"><span id="cap-cc">0</span> / 500</div>
+                    </div>
+
+                    <!-- Story Text -->
+                    <div class="cs-tool-group">
+                        <div class="cs-tool-label">Add Text Overlay</div>
+                        <textarea class="cs-textarea" id="stxt" name="story_text" placeholder="Text on story (max 40 chars)..." maxlength="40">{{ form.story_text.value|default:'' }}</textarea>
+                        <div class="cs-charcount"><span id="txt-cc">0</span> / 40</div>
+                    </div>
+
+                    <!-- Music Upload -->
+                    <div class="cs-tool-group">
+                        <div class="cs-tool-label">Add Music</div>
+                        <div class="cs-music-upload" id="music-upload-box" onclick="document.getElementById('music-input').click()">
+                            <i class="ph ph-music-note" id="music-icon"></i>
+                            <span id="music-label">Click to upload music</span>
+                            <input type="file" id="music-input" name="music" accept="audio/*" hidden>
+                        </div>
+                        <div class="cs-music-filename" id="music-filename"></div>
+                    </div>
+
+                    <!-- Background -->
+                    <!-- <div class="cs-tool-group">
+                        <div class="cs-tool-label">Background</div>
+                        <div class="cs-swatches" id="sw">
+                            <div class="cs-swatch sel" data-bg="linear-gradient(135deg, var(--secondary), var(--border-color))" style="background:linear-gradient(135deg, var(--secondary), var(--border-color))"></div>
+                            <div class="cs-swatch" data-bg="linear-gradient(135deg, var(--primary), var(--primary-hover))" style="background:linear-gradient(135deg, var(--primary), var(--primary-hover))"></div>
+                            <div class="cs-swatch" data-bg="linear-gradient(135deg, #111, #333)" style="background:linear-gradient(135deg, #111, #333)"></div>
+                            <div class="cs-swatch" data-bg="linear-gradient(135deg, #FF9A9E, #FECFEF)" style="background:linear-gradient(135deg, #FF9A9E, #FECFEF)"></div>
+                            <div class="cs-swatch" data-bg="linear-gradient(135deg, #a18cd1, #fbc2eb)" style="background:linear-gradient(135deg, #a18cd1, #fbc2eb)"></div>
+                            <div class="cs-swatch" data-bg="linear-gradient(135deg, #84fab0, #8fd3f4)" style="background:linear-gradient(135deg, #84fab0, #8fd3f4)"></div>
+                        </div>
+                    </div> -->
+
+                    <div class="cs-actions">
+                        <button type="submit" class="btn-large btn-share" id="share-btn">
+                            <i class="ph ph-paper-plane-right"></i> Share to Story
+                        </button>
+                        <a href="{% url 'home' %}" class="btn-large btn-discard">Discard</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="cs-toast" id="toast"><i class="ph-fill ph-check-circle"></i> <span>Story shared successfully!</span></div>
+
+    <script>
+        // ── Media Toggle ──────────────────────────────────────────────
+        function triggerMedia(type) {
+            if (type === 'image') {
+                document.getElementById('image-input').click();
+                document.getElementById('btn-img').classList.add('sel');
+                document.getElementById('btn-vid').classList.remove('sel');
+            } else {
+                document.getElementById('video-input').click();
+                document.getElementById('btn-vid').classList.add('sel');
+                document.getElementById('btn-img').classList.remove('sel');
+            }
+        }
+
+        // Phone click triggers media based on active selection
+        document.getElementById('drop-zone').addEventListener('click', function(e) {
+            if (e.target.closest('#drop-zone') && !e.target.closest('input')) {
+                const isVid = document.getElementById('btn-vid').classList.contains('sel');
+                triggerMedia(isVid ? 'video' : 'image');
+            }
+        });
+
+        // ── Image Preview ─────────────────────────────────────────────
+        document.getElementById('image-input').addEventListener('change', function() {
+            const f = this.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            document.getElementById('pimg').src = u;
+            document.getElementById('pimg').style.display = 'block';
+            document.getElementById('pvid').style.display = 'none';
+            document.getElementById('pvid').src = '';
+            document.getElementById('ph').style.display = 'none';
+            document.getElementById('bg-layer2').style.opacity = '0.4';
+            document.getElementById('media-error').classList.remove('show');
+        });
+
+        // ── Video Preview ─────────────────────────────────────────────
+        document.getElementById('video-input').addEventListener('change', function() {
+            const f = this.files[0];
+            if (!f) return;
+            const u = URL.createObjectURL(f);
+            document.getElementById('pvid').src = u;
+            document.getElementById('pvid').style.display = 'block';
+            document.getElementById('pimg').style.display = 'none';
+            document.getElementById('pimg').src = '';
+            document.getElementById('ph').style.display = 'none';
+            document.getElementById('bg-layer2').style.opacity = '0.4';
+            document.getElementById('media-error').classList.remove('show');
+        });
+
+        // ── Drag & Drop ───────────────────────────────────────────────
+        const dz = document.getElementById('drop-zone');
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.opacity = '0.8'; });
+        dz.addEventListener('dragleave', () => { dz.style.opacity = '1'; });
+        dz.addEventListener('drop', e => {
+            e.preventDefault(); dz.style.opacity = '1';
+            const f = e.dataTransfer.files[0];
+            if (!f) return;
+            if (f.type.startsWith('image/')) {
+                // Assign to image input
+                const dt = new DataTransfer(); dt.items.add(f);
+                document.getElementById('image-input').files = dt.files;
+                document.getElementById('image-input').dispatchEvent(new Event('change'));
+            } else if (f.type.startsWith('video/')) {
+                const dt = new DataTransfer(); dt.items.add(f);
+                document.getElementById('video-input').files = dt.files;
+                document.getElementById('video-input').dispatchEvent(new Event('change'));
+            }
+        });
+
+        // ── Story Text Overlay ────────────────────────────────────────
+        document.getElementById('stxt').addEventListener('input', function() {
+            document.getElementById('otxt').textContent = this.value;
+            document.getElementById('txt-cc').textContent = this.value.length;
+        });
+
+        // ── Caption Counter ───────────────────────────────────────────
+        document.getElementById('caption-field').addEventListener('input', function() {
+            document.getElementById('cap-cc').textContent = this.value.length;
+        });
+
+        // ── Music Upload ──────────────────────────────────────────────
+        document.getElementById('music-input').addEventListener('change', function() {
+            const f = this.files[0];
+            if (!f) return;
+            const name = f.name;
+
+            // Update upload box UI
+            const box = document.getElementById('music-upload-box');
+            box.classList.add('has-music');
+            document.getElementById('music-icon').className = 'ph ph-check-circle';
+            document.getElementById('music-label').textContent = 'Music selected';
+
+            // Show filename
+            const fn = document.getElementById('music-filename');
+            fn.textContent = name;
+            fn.classList.add('show');
+
+            // Show badge on phone preview
+            document.getElementById('music-badge').style.display = 'block';
+            document.getElementById('music-badge-name').textContent = name.replace(/\.[^/.]+$/, ''); // remove extension
+        });
+
+        // ── Background Swatches ───────────────────────────────────────
+        document.getElementById('sw').addEventListener('click', e => {
+            const s = e.target.closest('.cs-swatch');
+            if (!s) return;
+            document.querySelectorAll('.cs-swatch').forEach(x => x.classList.remove('sel'));
+            s.classList.add('sel');
+            document.getElementById('bg-layer2').style.background = s.dataset.bg;
+        });
+
+        // ── Form Submit Validation ────────────────────────────────────
+        document.getElementById('story-form').addEventListener('submit', function(e) {
+            const hasImage = document.getElementById('image-input').files.length > 0;
+            const hasVideo = document.getElementById('video-input').files.length > 0;
+
+            if (!hasImage && !hasVideo) {
+                e.preventDefault();
+                document.getElementById('media-error').classList.add('show');
+                document.getElementById('media-error').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // Show toast then submit
+            const btn = document.getElementById('share-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ph ph-circle-notch"></i> Sharing...';
+        });
+
+        // ── Restore char counts on page load (in case of form re-render) ──
+        document.getElementById('txt-cc').textContent = document.getElementById('stxt').value.length;
+        document.getElementById('cap-cc').textContent = document.getElementById('caption-field').value.length;
+    </script>
+     <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

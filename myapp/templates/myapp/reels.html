@@ -1,0 +1,249 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Reels</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/reels.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <div class="app-container reels-layout">
+
+        <!-- Sidebar (Left) -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item">
+                    <i class="ph ph-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'search' %}" class="nav-item">
+                    <i class="ph ph-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="{% url 'reels' %}" class="nav-item active">
+                    <i class="ph-fill ph-video-camera"></i>
+                    <span>Reels</span>
+                </a>
+                <a href="{% url 'chat-screen' %}" class="nav-item">
+                    <i class="ph ph-chat-circle-text"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="{% url 'notification' %}" class="nav-item">
+                    <i class="ph ph-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="{% url 'create-post' %}" class="nav-item">
+                    <i class="ph ph-plus-square"></i>
+                    <span>Create</span>
+                </a>
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{% url 'settings' %}" class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{uid.profile_pic.url}}" alt="User" />
+                <div class="info">
+                    <h4>{{uid.username}}</h4>
+                    <p>@{{uid.name}}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="reels-main">
+            <div class="reels-container">
+
+                {% for reel in all_reels %}
+                <div class="reel-item">
+
+                    <video
+                        class="reel-video"
+                        src="{{ reel.video.url }}"
+                        loop
+                        playsinline
+                        muted
+                        onclick="this.paused ? this.play() : this.pause()"
+                    ></video>
+
+                    <div class="reel-overlay">
+                        <div class="reel-info">
+                            <div class="post-user">
+                                <img src="{{ reel.user.profile_pic.url }}" alt="User">
+                                <h4>{{ reel.user.username }}</h4>
+                            </div>
+                            <p>{{ reel.caption }}</p>
+                            {% if reel.location %}
+                            <p class="reel-location">{{ reel.location }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="reel-actions">
+                            <button class="reel-action-btn">
+                                <i class="ph ph-heart"></i>
+                                <span>Like</span>
+                            </button>
+                            <button class="reel-action-btn">
+                                <i class="ph ph-chat-circle"></i>
+                                <span>Comment</span>
+                            </button>
+                            <button class="reel-action-btn">
+                                <i class="ph ph-paper-plane-tilt"></i>
+                                <span>Share</span>
+                            </button>
+                            <button class="reel-action-btn" onclick="toggleMute(this)">
+                                <i class="ph ph-speaker-slash"></i>
+                                <span>Unmute</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reel-time">{{ reel.whenpublished }}</div>
+
+                </div>
+                {% empty %}
+                <p class="reels-empty">No reels yet. Be the first to upload!</p>
+                {% endfor %}
+
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="ph ph-house"></i>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <i class="ph ph-compass"></i>
+            </a>
+            <a href="{% url 'create-post' %}" class="nav-item">
+                <i class="ph ph-plus-square"></i>
+            </a>
+            <a href="messages.html" class="nav-item">
+                <i class="ph ph-chat-circle-text"></i>
+            </a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <img src="{{ uid.profile_pic.url }}" class="mobile-nav-avatar">
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        const reelsContainer = document.querySelector('.reels-container');
+        const videos = document.querySelectorAll('.reel-video');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                entry.target.closest('.reel-item')?.classList.toggle('active-reel', entry.isIntersecting);
+                if (entry.isIntersecting) {
+                    entry.target.play();
+                } else {
+                    entry.target.pause();
+                }
+            });
+        }, {
+            root: reelsContainer,
+            threshold: 0.6
+        });
+
+        videos.forEach(v => observer.observe(v));
+
+        document.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            reelsContainer.scrollBy({
+                top: e.deltaY > 0 ? window.innerHeight : -window.innerHeight,
+                behavior: 'smooth'
+            });
+        }, { passive: false });
+
+        function toggleMute(btn) {
+            const reel = btn.closest('.reel-item');
+            const video = reel.querySelector('.reel-video');
+            video.muted = !video.muted;
+            const icon = btn.querySelector('i');
+            const label = btn.querySelector('span');
+            if (video.muted) {
+                icon.className = 'ph ph-speaker-slash';
+                label.textContent = 'Unmute';
+            } else {
+                icon.className = 'ph ph-speaker-high';
+                label.textContent = 'Mute';
+            }
+        }
+    </script>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+    
+
+```html
+<script>
+   
+
+    // Mouse Drag / Touch Swipe Support
+    let startY = 0;
+    let isDragging = false;
+
+    reelsContainer.addEventListener('mousedown', (e) => {
+        startY = e.clientY;
+        isDragging = true;
+    });
+
+    reelsContainer.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+    });
+
+    reelsContainer.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = startY - e.clientY;
+
+        if (Math.abs(diff) >150) { // 150px threshold
+            reelsContainer.scrollBy({
+                top: diff > 0 ? window.innerHeight : -window.innerHeight,
+                behavior: 'smooth'
+            });
+        }
+    });
+
+    reelsContainer.addEventListener('mouseleave', () => {
+        isDragging = false;
+    });
+
+    // Touch Support (mobile)
+    reelsContainer.addEventListener('touchstart', (e) => {
+        startY = e.touches[0].clientY;
+    });
+
+    reelsContainer.addEventListener('touchend', (e) => {
+        const diff = startY - e.changedTouches[0].clientY;
+        if (Math.abs(diff) > 150) {
+            reelsContainer.scrollBy({
+                top: diff > 0 ? window.innerHeight : -window.innerHeight,
+                behavior: 'smooth'
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

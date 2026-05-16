@@ -1,0 +1,245 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Create Post</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/create_post.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item">
+                    <i class="ph ph-house"></i><span>Home</span>
+                </a>
+                <a href="{% url 'search' %}" class="nav-item">
+                    <i class="ph ph-compass"></i><span>Explore</span>
+                </a>
+                <a href="{% url 'reels' %}" class="nav-item">
+                    <i class="ph ph-video-camera"></i><span>Reels</span>
+                </a>
+                <a href="{% url 'chat-screen' %}" class="nav-item">
+                    <i class="ph ph-chat-circle-text"></i><span>Messages</span>
+                </a>
+                <a href="{% url 'notification' %}" class="nav-item">
+                    <i class="ph ph-bell"></i><span>Notifications</span>
+                </a>
+
+                <div class="nav-item active open" id="createToggle">
+                    <i class="ph-fill ph-plus-square"></i>
+                    <span>Create</span>
+                    <i class="ph ph-caret-right caret"></i>
+                </div>
+
+                <div class="create-submenu" id="createMenu" style="display:block;">
+                    <a href="{% url 'create-post' %}" class="active-sub">
+                        <i class="ph ph-image"></i>
+                        Create Post
+                    </a>
+                    <a href="{% url 'create-reel' %}">
+                        <i class="ph ph-video-camera"></i>
+                        Create Reel
+                    </a>
+                </div>
+
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="ph ph-user"></i><span>Profile</span>
+                </a>
+                <a href="{% url 'settings' %}" class="nav-item">
+                    <i class="ph ph-gear"></i><span>Settings</span>
+                </a>
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="ph ph-sign-out"></i><span>Logout</span>
+                </a>
+            </div>
+
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{uid.profile_pic.url}}" alt="User" />
+                <div class="info">
+                    <h4>{{uid.username}}</h4>
+                    <p>@{{uid.name}}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="create-container">
+                <form method="POST" action="{% url 'create-post' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="card">
+
+                        <h2>Create New Post</h2>
+
+                        <!-- Left Column: Image Upload -->
+                        <div class="upload-area" id="uploadArea">
+                            <label for="fileInput" style="cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0; width:100%;">
+                                <i class="ph ph-image"></i>
+                                <h3>Drag photos here</h3>
+                                <p>PNG, JPG, JPEG</p>
+                                <span class="btn-select">Select from computer</span>
+                            </label>
+                            <input type="file" name="image" id="fileInput" hidden accept="image/*" required>
+                            <img id="imagePreview" class="upload-preview" alt="Preview">
+                        </div>
+
+                        <!-- Right Column: Caption + Options + Button -->
+                        <div class="card-right">
+
+                            <!-- Caption -->
+                            <div class="caption-area">
+                                <label>Write a caption</label>
+                                <textarea name="caption" placeholder="What's on your mind?"></textarea>
+                            </div>
+
+                            <!-- Options -->
+                            <div class="post-options">
+
+                                <!-- Location -->
+                                <div class="option-row" id="location-toggle">
+                                    <div class="option-row-left">
+                                        <i class="ph ph-map-pin"></i>
+                                        <span>Add Location</span>
+                                    </div>
+                                    <div class="option-row-right">
+                                        <span class="option-value" id="location-value">None</span>
+                                        <i class="ph ph-caret-right"></i>
+                                    </div>
+                                </div>
+
+                                <div class="location-panel" id="location-panel">
+                                    <select name="location" id="location-select">
+                                        <option value="">Select location</option>
+                                        <option>Ahmedabad</option>
+                                        <option>Mumbai</option>
+                                        <option>Delhi</option>
+                                        <option>Bangalore</option>
+                                        <option>London</option>
+                                        <option>New York</option>
+                                    </select>
+                                </div>
+
+                                <!-- Tag People -->
+                                <div class="option-row-plain">
+                                    <div class="option-row-left">
+                                        <i class="ph ph-user-plus"></i>
+                                        <span>Tag People</span>
+                                    </div>
+                                    <i class="ph ph-caret-right" style="font-size:17px; color:var(--wine-muted);"></i>
+                                </div>
+
+                            </div>
+
+                            <!-- Share Button -->
+                            <button type="submit" class="btn-share">Share Post</button>
+
+                        </div>
+                        <!-- end .card-right -->
+
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="ph ph-house"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="ph ph-compass"></i>
+            </a>
+            <a href="{% url 'create-post' %}" class="nav-item active">
+                <i class="ph-fill ph-plus-square"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="ph ph-chat-circle-text"></i>
+            </a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <img src="{{uid.profile_pic.url}}" class="mobile-nav-avatar">
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        // Create submenu toggle
+        const createToggle = document.getElementById('createToggle');
+        const createMenu   = document.getElementById('createMenu');
+
+        createToggle.addEventListener('click', function () {
+            const isOpen = createMenu.style.display === 'block';
+            createMenu.style.display = isOpen ? 'none' : 'block';
+            createToggle.classList.toggle('open', !isOpen);
+        });
+
+        // Location panel toggle
+        document.getElementById('location-toggle').addEventListener('click', function () {
+            const panel  = document.getElementById('location-panel');
+            const isOpen = panel.style.display === 'block';
+            panel.style.display = isOpen ? 'none' : 'block';
+            this.querySelector('.ph-caret-right').style.transform = isOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+        });
+
+        // Location select value display
+        document.getElementById('location-select').addEventListener('change', function () {
+            document.getElementById('location-value').textContent = this.value || 'None';
+        });
+
+        // Image preview
+        document.getElementById('fileInput').addEventListener('change', function () {
+            const preview    = document.getElementById('imagePreview');
+            const uploadArea = document.getElementById('uploadArea');
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    uploadArea.querySelector('label').style.display = 'none';
+                };
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+
+        // Drag & drop support
+        const uploadArea = document.getElementById('uploadArea');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = 'var(--wine)';
+            uploadArea.style.background  = 'var(--wine-light)';
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background  = '';
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.borderColor = '';
+            uploadArea.style.background  = '';
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const fileInput = document.getElementById('fileInput');
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                fileInput.files = dataTransfer.files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+    </script>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+/* ============================================
+   TOGETHER APP — Notifications Page
+   Wine & Beige Edition
+   Save as: myapp/static/myapp/css/notification.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables (mirrored from home.css) ── */
+/* :root {
+    --bg:           #F5F0EA;
+    --sidebar-bg:   #F5F0EA;
+    --card-bg:      #FDFAF6;
+
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+
+    --beige:        #C4A882;
+    --beige-soft:   #D9C4A8;
+    --beige-light:  #F0E8DC;
+
+    --text-main:    #1A0A10;
+    --text-sub:     #3D2020;
+    --text-muted:   #6B5050;
+
+    --border:       rgba(114, 32, 54, 0.09);
+    --shadow-card:  0 2px 14px rgba(114, 32, 54, 0.07);
+    --shadow-hover: 0 6px 24px rgba(114, 32, 54, 0.12);
+    --radius-card:  16px;
+    --radius-pill:  999px; */
+
+    /* from styles.css for compatibility */
+    /* --primary:      #722036;
+    --primary-hover:#5E1A28;
+    --bg-color:     #F5F0EA;
+    --bg-card:      #FDFAF6;
+    --text-main:    #1A0A10;
+    --text-muted:   #6B5050;
+    --accent:       #722036;
+    --border-color: rgba(114, 32, 54, 0.09);
+    --shadow-soft:  0 2px 14px rgba(114, 32, 54, 0.07);
+    --radius-lg:    16px;
+    --transition:   0.2s ease-in-out;
+} */
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+* { box-sizing: border-box; }
+
+body {
+    background: var(--bg) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: var(--text-main) !important;
+}
+
+.app-container {
+    background: var(--bg) !important;
+    gap: 0 !important;
+}
+
+/* ══════════════════════════════════════
+   TOPBAR
+══════════════════════════════════════ */
+.topbar {
+    position: sticky;
+    top: 0;
+    background: var(--bg) !important;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border) !important;
+    gap: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--beige-light) !important;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill) !important;
+    width: 100%;
+    max-width: 400px;
+    transition: box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+    box-shadow: 0 0 0 2px var(--wine-muted) !important;
+}
+
+.search-bar i {
+    color: var(--text-muted) !important;
+    margin-right: 10px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent !important;
+    width: 100%;
+    color: var(--text-main) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.search-bar input::placeholder {
+    color: var(--wine-muted) !important;
+}
+
+.theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--beige-light) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-sub) !important;
+    transition: 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+}
+
+/* ══════════════════════════════════════
+   BRAND / LOGO
+══════════════════════════════════════ */
+.brand {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    color: var(--wine) !important;
+    letter-spacing: 0.4px !important;
+    background: none !important;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand i {
+    color: var(--beige) !important;
+}
+
+/* ══════════════════════════════════════
+   LEFT SIDEBAR
+══════════════════════════════════════ */
+.sidebar {
+    background: var(--sidebar-bg) !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-sub) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 10px 16px !important;
+    transition: background 0.18s ease, color 0.18s ease !important;
+    margin: 1px 0 !important;
+    background: none !important;
+    text-decoration: none;
+}
+
+.nav-item i {
+    font-size: 20px !important;
+    color: inherit !important;
+}
+
+.nav-item:hover {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+}
+
+.nav-item.active {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.nav-item.active i {
+    color: var(--wine) !important;
+}
+
+.user-profile-sm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    border-radius: var(--radius-card) !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 10px 12px !important;
+    transition: background 0.18s ease !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.user-profile-sm:hover {
+    background: var(--wine-light) !important;
+}
+
+.user-profile-sm img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-profile-sm .info h4 {
+    color: var(--text-main) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    margin: 0;
+}
+
+.user-profile-sm .info p {
+    color: var(--text-muted) !important;
+    font-size: 12px !important;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════ */
+.main-content {
+    background: transparent !important;
+    padding-top: 10px !important;
+    padding-bottom: 60px !important;
+    overflow: visible !important;
+}
+
+/* ══════════════════════════════════════
+   NOTIFICATIONS CONTAINER
+══════════════════════════════════════ */
+.notifications-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.notifications-container h2 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: var(--wine) !important;
+    letter-spacing: 0.3px !important;
+    margin-bottom: 24px !important;
+}
+
+/* ══════════════════════════════════════
+   NOTIFICATION ITEM CARD
+══════════════════════════════════════ */
+.notification-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px !important;
+    border-radius: var(--radius-card) !important;
+    background: var(--card-bg) !important;
+    margin-bottom: 10px !important;
+    box-shadow: var(--shadow-card) !important;
+    border: 1px solid var(--border) !important;
+    transition: box-shadow 0.2s ease, transform 0.18s ease !important;
+    animation: fadeUp 0.35s ease both;
+}
+
+.notification-item:nth-child(2) { animation-delay: 0.05s; }
+.notification-item:nth-child(3) { animation-delay: 0.10s; }
+.notification-item:nth-child(4) { animation-delay: 0.15s; }
+.notification-item:nth-child(5) { animation-delay: 0.20s; }
+.notification-item:nth-child(6) { animation-delay: 0.25s; }
+
+.notification-item:hover {
+    box-shadow: var(--shadow-hover) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Avatar ── */
+.notification-item img.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--bg) !important;
+    box-shadow: 0 2px 8px rgba(114, 32, 54, 0.10) !important;
+    padding: 2px !important;
+    background: linear-gradient(135deg, var(--wine), var(--beige)) !important;
+}
+
+/* ── Icon Wrap (type badge) ── */
+.icon-wrap {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    background: var(--card-bg) !important;
+    border-radius: 50% !important;
+    padding: 3px !important;
+    border: 1.5px solid var(--border) !important;
+    line-height: 1;
+}
+
+.icon-wrap i {
+    font-size: 13px !important;
+    display: block;
+}
+
+/* ── Notification Content (center) ── */
+.notification-content {
+    flex: 1;
+}
+
+.notification-content p {
+    font-size: 14px !important;
+    color: var(--text-sub) !important;
+    line-height: 1.5 !important;
+    margin: 0 0 3px 0 !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.notification-content p strong {
+    color: var(--text-main) !important;
+    font-weight: 600 !important;
+}
+
+.notification-content span {
+    font-size: 11px !important;
+    color: var(--wine-muted) !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+/* ── Right side (post thumbnail / follow btn) ── */
+.notification-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.notification-right img {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px !important;
+    object-fit: cover;
+    border: 1px solid var(--border) !important;
+}
+
+/* ── Follow Back / Following buttons ── */
+.notification-right .btn-primary,
+.notification-right .btn {
+    padding: 6px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: var(--radius-pill) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    transition: all 0.18s ease !important;
+    white-space: nowrap !important;
+}
+
+.notification-right .btn-primary {
+    background: var(--wine) !important;
+    color: #fff !important;
+    border: none !important;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.notification-right .btn-primary:hover {
+    background: var(--wine-soft) !important;
+    box-shadow: 0 4px 12px rgba(114, 32, 54, 0.28) !important;
+}
+
+.notification-right .btn:not(.btn-primary) {
+    background: var(--beige-light) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* ══════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════ */
+.notifications-container > div[style*="text-align:center"] {
+    background: var(--card-bg) !important;
+    border-radius: var(--radius-card) !important;
+    border: 1px solid var(--border) !important;
+    padding: 60px 20px !important;
+}
+
+.notifications-container > div[style*="text-align:center"] i {
+    color: var(--beige-soft) !important;
+}
+
+.notifications-container > div[style*="text-align:center"] h3 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 22px !important;
+    color: var(--text-sub) !important;
+    margin: 12px 0 6px 0 !important;
+    font-weight: 600 !important;
+}
+
+.notifications-container > div[style*="text-align:center"] p {
+    color: var(--wine-muted) !important;
+    font-size: 13px !important;
+}
+
+/* ══════════════════════════════════════
+   MOBILE BOTTOM NAV
+══════════════════════════════════════ */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--card-bg) !important;
+    border-top: none !important;
+    box-shadow: 0 -4px 24px rgba(114, 32, 54, 0.08) !important;
+    border-radius: 20px 20px 0 0 !important;
+    z-index: 1000;
+    padding: 10px 20px 22px !important;
+    justify-content: space-between;
+}
+
+.mobile-nav .nav-item {
+    color: var(--text-muted) !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 8px 14px !important;
+    background: none !important;
+}
+
+.mobile-nav .nav-item span {
+    display: none;
+}
+
+.mobile-nav .nav-item:hover,
+.mobile-nav .nav-item.active {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--beige-light); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--beige-soft); }
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .app-container {
+        grid-template-columns: 80px 1fr !important;
+    }
+    .sidebar .nav-item span,
+    .brand span,
+    .user-profile-sm .info {
+        display: none;
+    }
+    .brand {
+        justify-content: center;
+    }
+    .nav-item {
+        justify-content: center;
+        padding: 14px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr !important;
+    }
+    .sidebar {
+        display: none;
+    }
+    .mobile-nav {
+        display: flex;
+    }
+    .notifications-container {
+        padding: 16px !important;
+    }
+}
+
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode .notification-item {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .notification-content p {
+    color: #dddddd !important;
+}
+
+body.dark-mode .notification-content p strong {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .notification-content span {
+    color: #888888 !important;
+}
+
+body.dark-mode .notifications-container h2 {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .notification-right .btn:not(.btn-primary) {
+    background: #2e2e2e !important;
+    color: #aaaaaa !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .icon-wrap {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+}

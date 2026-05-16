@@ -1,0 +1,717 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | {{ post.user.username }}'s Post</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+        .pv-page {
+            display: flex;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ── Sidebar ── */
+        .pv-sidebar {
+            width: 240px;
+            min-width: 240px;
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 16px 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .pv-sidebar .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--wine);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            padding-left: 8px;
+        }
+        .pv-sidebar .brand i { color: var(--beige); }
+        .pv-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+        .pv-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: background 0.18s, color 0.18s;
+        }
+        .pv-nav a i { font-size: 20px; }
+        .pv-nav a:hover, .pv-nav a.active {
+            background: var(--wine-light);
+            color: var(--wine);
+            font-weight: 600;
+        }
+        .user-profile-sm {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: background 0.18s;
+            margin-top: 8px;
+        }
+        .user-profile-sm:hover { background: var(--wine-light); }
+        .user-profile-sm img {
+            width: 36px; height: 36px;
+            border-radius: 50%; object-fit: cover;
+        }
+        .user-profile-sm .info h4 {
+            font-size: 13px; font-weight: 600;
+            color: var(--text-main); margin: 0;
+        }
+        .user-profile-sm .info p {
+            font-size: 12px; color: var(--text-muted); margin: 0;
+        }
+
+        /* ── Main ── */
+        .pv-main {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 40px 24px 80px;
+            overflow-y: auto;
+        }
+
+        /* ── Post Card ── */
+        .pv-card {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 560px;
+            animation: fadeUp 0.35s ease both;
+        }
+
+        /* ── Left: Image ── */
+        .pv-image-side {
+            background: #111;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 560px;
+        }
+        .pv-image-side img,
+        .pv-image-side video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Back button */
+        .pv-back {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 10;
+            background: rgba(0,0,0,0.45);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(6px);
+            transition: background 0.18s;
+        }
+        .pv-back:hover { background: rgba(0,0,0,0.65); color: #fff; }
+
+        /* ── Right: Detail ── */
+        .pv-detail-side {
+            display: flex;
+            flex-direction: column;
+            height: 560px;
+        }
+
+        /* Post header */
+        .pv-post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .pv-post-header img {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--wine), var(--beige));
+            border: 2px solid var(--card-bg);
+            flex-shrink: 0;
+        }
+        .pv-post-header-info { flex: 1; }
+        .pv-post-header-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+            text-decoration: none;
+            display: block;
+        }
+        .pv-post-header-info a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .pv-post-header-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Comments area — scrollable */
+        .pv-comments-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--beige-light) transparent;
+        }
+
+        /* Caption as first "comment" */
+        .pv-caption-block {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .pv-caption-block img {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .pv-caption-block .pv-caption-text {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+        .pv-caption-block .pv-caption-text strong {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .pv-caption-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* Divider */
+        .pv-comments-divider {
+            height: 1px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        /* Individual comment */
+        .pv-comment {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            animation: fadeUp 0.2s ease both;
+        }
+        .pv-comment img {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .pv-comment-body { flex: 1; }
+        .pv-comment-text {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.5;
+        }
+        .pv-comment-text strong {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        .pv-comment-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* No comments */
+        .pv-no-comments {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 8px;
+            color: var(--text-muted);
+            padding: 20px;
+        }
+        .pv-no-comments i { font-size: 36px; color: var(--beige-soft); }
+        .pv-no-comments p { font-size: 13px; }
+
+        /* ── Actions ── */
+        .pv-actions {
+            padding: 12px 20px 8px;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .pv-action-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .pv-action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--wine-muted);
+            font-size: 24px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.15s, transform 0.15s;
+            text-decoration: none;
+        }
+        .pv-action-btn:hover {
+            color: var(--wine);
+            transform: scale(1.15);
+        }
+        .pv-action-btn.liked {
+            color: var(--wine);
+        }
+        .pv-likes-count {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .pv-post-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* ── Comment Input ── */
+        .pv-comment-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .pv-comment-input img {
+            width: 32px; height: 32px;
+            border-radius: 50%; object-fit: cover; flex-shrink: 0;
+        }
+        .pv-comment-input form {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pv-comment-input input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+        .pv-comment-input input::placeholder { color: var(--text-muted); }
+        .pv-comment-submit {
+            background: none;
+            border: none;
+            color: var(--wine);
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            padding: 0;
+            opacity: 0.4;
+            transition: opacity 0.15s;
+        }
+        .pv-comment-submit.active { opacity: 1; }
+
+        /* ── Mobile Bottom Nav ── */
+        .mobile-nav { display: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .pv-sidebar { display: none; }
+            .pv-main { padding: 0 0 80px; }
+            .pv-card {
+                grid-template-columns: 1fr;
+                border-radius: 0;
+                min-height: unset;
+                max-width: 100%;
+            }
+            .pv-image-side {
+                min-height: 340px;
+                position: relative;
+            }
+            .pv-detail-side { height: auto; }
+            .pv-comments-area { max-height: 300px; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0; left: 0; right: 0;
+                background: var(--card-bg);
+                border-radius: 20px 20px 0 0;
+                box-shadow: 0 -4px 24px rgba(114,32,54,0.08);
+                padding: 10px 12px 22px;
+                justify-content: space-around;
+                z-index: 100;
+            }
+            .mobile-nav .nav-item {
+                color: var(--text-muted);
+                display: flex; align-items: center; justify-content: center;
+                padding: 8px 14px; border-radius: 999px;
+                text-decoration: none; transition: all 0.18s;
+            }
+            .mobile-nav .nav-item:hover { background: var(--wine-light); color: var(--wine); }
+        }
+    </style>
+</head>
+<body>
+<div class="pv-page">
+
+    <!-- Sidebar -->
+    <nav class="pv-sidebar">
+        <div class="brand">
+            <i class="ph ph-infinity"></i>
+            <span>Together</span>
+        </div>
+        <div class="pv-nav">
+            <a href="{% url 'home' %}"><i class="ph ph-house"></i><span>Home</span></a>
+            <a href="{% url 'search' %}"><i class="ph ph-compass"></i><span>Explore</span></a>
+            <a href="{% url 'reels' %}"><i class="ph ph-video-camera"></i><span>Reels</span></a>
+            <a href="{% url 'chat-screen' %}"><i class="ph ph-chat-circle-text"></i><span>Messages</span></a>
+            <a href="{% url 'notification' %}"><i class="ph ph-bell"></i><span>Notifications</span></a>
+            <a href="{% url 'create-post' %}"><i class="ph ph-plus-square"></i><span>Create</span></a>
+            <a href="{% url 'profile' %}"><i class="ph ph-user"></i><span>Profile</span></a>
+            <a href="{% url 'settings' %}"><i class="ph ph-gear"></i><span>Settings</span></a>
+            <a href="{% url 'logout' %}"><i class="ph ph-sign-out"></i><span>Logout</span></a>
+        </div>
+        <a href="{% url 'profile' %}" class="user-profile-sm">
+            <img src="{{ uid.profile_pic.url }}" alt="User">
+            <div class="info">
+                <h4>{{ uid.username }}</h4>
+                <p>@{{ uid.name }}</p>
+            </div>
+        </a>
+    </nav>
+
+    <!-- Main -->
+    <div class="pv-main">
+        <div class="pv-card">
+
+            <!-- Left: Image -->
+            <div class="pv-image-side">
+                <a href="javascript:history.back()" class="pv-back">
+                    <i class="ph ph-arrow-left"></i> Back
+                </a>
+                {% if post.image %}
+                <img src="{{ post.image.url }}" alt="Post">
+                {% endif %}
+            </div>
+
+            <!-- Right: Detail -->
+            <div class="pv-detail-side">
+
+                <!-- Header -->
+                <div class="pv-post-header">
+                    <a href="{% if post.user == uid %}{% url 'profile' %}{% else %}{% url 'user-profile' pk=post.user.id %}{% endif %}">
+                        <img src="{{ post.user.profile_pic.url }}" alt="{{ post.user.username }}">
+                    </a>
+                    <div class="pv-post-header-info">
+                        <a href="{% if post.user == uid %}{% url 'profile' %}{% else %}{% url 'user-profile' pk=post.user.id %}{% endif %}">
+                            {{ post.user.username }}
+                        </a>
+                        {% if post.location %}
+                        <p><i class="ph ph-map-pin" style="font-size:11px;"></i> {{ post.location }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Comments / Caption scrollable area -->
+                <div class="pv-comments-area" id="comments-area">
+
+                    <!-- Caption -->
+                    {% if post.caption %}
+                    <div class="pv-caption-block">
+                        <img src="{{ post.user.profile_pic.url }}" alt="{{ post.user.username }}">
+                        <div>
+                            <div class="pv-caption-text">
+                                <strong>{{ post.user.username }}</strong>{{ post.caption }}
+                            </div>
+                            <div class="pv-caption-time">{{post.whenpublished }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if comments %}
+                    <div class="pv-comments-divider"></div>
+                    {% endif %}
+
+                    <!-- Comments -->
+                    {% for comment in comments %}
+                    <div class="pv-comment">
+                        <img src="{{ comment.user.profile_pic.url }}" alt="{{ comment.user.username }}">
+                        <div class="pv-comment-body">
+                            <div class="pv-comment-text">
+                                <strong>{{ comment.user.username }}</strong>{{ comment.text }}
+                            </div>
+                            <div class="pv-comment-time">{{ comment.created_at|timesince }} ago</div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    {% if not post.caption %}
+                    <div class="pv-no-comments">
+                        <i class="ph ph-chat-circle"></i>
+                        <p>No comments yet — be the first!</p>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                </div>
+
+                <!-- Actions -->
+                <div class="pv-actions">
+                    <div class="pv-action-row">
+                        <!-- Like button -->
+                        <a href="{% url 'like-unlike' pk=post.id %}?next=post-view-{{ post.id }}"
+                           class="pv-action-btn {% if is_liked %}liked{% endif %}">
+                            {% if is_liked %}
+                            <i class="ph-fill ph-heart"></i>
+                            {% else %}
+                            <i class="ph ph-heart"></i>
+                            {% endif %}
+                        </a>
+                        <!-- Comment focus -->
+                        <button class="pv-action-btn" onclick="document.getElementById('comment-field').focus()">
+                            <i class="ph ph-chat-circle"></i>
+                        </button>
+                        <!-- Share -->
+                        <button class="pv-action-btn" onclick="sharePost()">
+                            <i class="ph ph-paper-plane-tilt"></i>
+                        </button>
+                    </div>
+                    <div class="pv-likes-count">
+                        {{ likes_count }} {{ likes_count|pluralize:"like,likes" }}
+                    </div>
+                    <div class="pv-post-time">{{ post.whenpublished }}</div>
+                </div>
+
+                <!-- Comment Input -->
+                <div class="pv-comment-input">
+                    <img src="{{ uid.profile_pic.url }}" alt="{{ uid.username }}">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input
+                            type="text"
+                            name="comment"
+                            id="comment-field"
+                            placeholder="Add a comment..."
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="pv-comment-submit" id="post-btn">Post</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house" style="font-size:24px;"></i></a>
+        <a href="{% url 'search' %}" class="nav-item"><i class="ph ph-compass" style="font-size:24px;"></i></a>
+        <a href="{% url 'create-post' %}" class="nav-item"><i class="ph ph-plus-square" style="font-size:24px;"></i></a>
+        <a href="{% url 'chat-screen' %}" class="nav-item"><i class="ph ph-chat-circle-text" style="font-size:24px;"></i></a>
+        <a href="{% url 'profile' %}" class="nav-item">
+            <img src="{{ uid.profile_pic.url }}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+        </a>
+    </nav>
+
+</div>
+
+<script src="{% static 'myapp/js/script.js' %}"></script>
+<script>
+    // Comment submit button active/inactive
+    const commentField = document.getElementById('comment-field');
+    const postBtn = document.getElementById('post-btn');
+
+    commentField.addEventListener('input', function() {
+        if (this.value.trim().length > 0) {
+            postBtn.classList.add('active');
+        } else {
+            postBtn.classList.remove('active');
+        }
+    });
+
+    // Auto scroll comments to bottom
+    const area = document.getElementById('comments-area');
+    if (area) area.scrollTop = area.scrollHeight;
+
+    // Share post
+    function sharePost() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Together Post',
+                url: window.location.href
+            });
+        } else {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Link copied!');
+        }
+    }
+</script>
+</body>
+<style>
+/* ── Dark Mode ── */
+body.dark-mode .pv-page {
+    background: #1a1a1a !important;
+}
+
+body.dark-mode .pv-sidebar {
+    background: #1e1e1e !important;
+}
+
+body.dark-mode .pv-nav a {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .pv-nav a:hover,
+body.dark-mode .pv-nav a.active {
+    background: rgba(114, 32, 54, 0.3) !important;
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .pv-card {
+    background: #242424 !important;
+}
+
+body.dark-mode .pv-post-header {
+    border-color: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .pv-post-header-info a,
+body.dark-mode .pv-post-header-info h4 {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .pv-post-header-info p {
+    color: #888888 !important;
+}
+
+body.dark-mode .pv-comments-area {
+    background: #242424 !important;
+}
+
+body.dark-mode .pv-caption-text {
+    color: #dddddd !important;
+}
+
+body.dark-mode .pv-caption-text strong,
+body.dark-mode .pv-comment-text strong {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .pv-comment-text {
+    color: #dddddd !important;
+}
+
+body.dark-mode .pv-caption-time,
+body.dark-mode .pv-comment-time {
+    color: #888888 !important;
+}
+
+body.dark-mode .pv-comments-divider {
+    background: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .pv-actions {
+    border-color: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .pv-likes-count {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .pv-comment-input {
+    border-color: rgba(255,255,255,0.07) !important;
+}
+
+body.dark-mode .pv-comment-input input {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .pv-comment-input input::placeholder {
+    color: #666666 !important;
+}
+
+body.dark-mode .user-profile-sm .info h4 {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .user-profile-sm .info p {
+    color: #888888 !important;
+}
+
+body.dark-mode .pv-main {
+    background: #1a1a1a !important;
+}
+</style>
+</html>

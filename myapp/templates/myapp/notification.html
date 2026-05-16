@@ -1,0 +1,183 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Notifications</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}"/>
+     <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}"/>
+    <link rel="stylesheet" href="{% static 'myapp/css/notification.css' %}"/>
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    
+    <div class="app-container" style="grid-template-columns: 260px 1fr;">
+        <!-- Sidebar (Left) -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item">
+                    <i class="ph ph-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'search' %}" class="nav-item">
+                    <i class="ph ph-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="{% url 'reels' %}" class="nav-item">
+                    <i class="ph ph-video-camera"></i>
+                    <span>Reels</span>
+                </a>
+                <a href="{% url 'chat-screen' %}" class="nav-item">
+                    <i class="ph ph-chat-circle-text"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="{% url 'notification' %}" class="nav-item active">
+                    <i class="ph-fill ph-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="{% url 'create-post' %}" class="nav-item">
+                    <i class="ph ph-plus-square"></i>
+                    <span>Create</span>
+                </a>
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{% url 'settings' %}" class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                 <a href="{% url 'logout' %}" class="nav-item">
+                  <i class="ph ph-sign-out"></i><span>Logout</span>
+                </a>
+                 
+            </div>
+
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{uid.profile_pic.url}}" alt="User" />
+                 <div class="info">
+            <h4>{{uid.username}}</h4>
+            <p>@{{uid.name}}</p>
+          </div>
+        </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="notifications-container">
+    <h2 style="margin-bottom: 24px;">Notifications</h2>
+
+    {% if all_notifications %}
+
+        {% for notification in all_notifications %}
+
+        <div class="notification-item">
+
+            <!-- LEFT: Avatar + Icon -->
+            <div style="position: relative;">
+                <img src="{{ notification.sender.profile_pic.url }}" class="avatar">
+
+                <div class="icon-wrap">
+                    {% if notification.notification_type == "like" %}
+                        <i class="ph-fill ph-heart" style="color: var(--accent);"></i>
+                    {% elif notification.notification_type == "follow" %}
+                        <i class="ph-fill ph-user-plus" style="color: var(--primary);"></i>
+                    {% elif notification.notification_type == "comment" %}
+                        <i class="ph-fill ph-chat-circle" style="color: #6B7280;"></i>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- CENTER: Content -->
+            <div class="notification-content">
+                <p>
+                    <strong>{{ notification.sender.username }}</strong>
+
+                    {% if notification.notification_type == "like" %}
+                        liked your post.
+                    {% elif notification.notification_type == "follow" %}
+                        started following you.
+                    {% elif notification.notification_type == "comment" %}
+                        commented: "{{ notification.message }}"
+                    {% endif %}
+                </p>
+
+                <span>{{ notification.whenpublished }}</span>
+            </div>
+
+            <!-- RIGHT: Action -->
+            <div class="notification-right">
+
+                {% if notification.notification_type == "like" %}
+                    <img src="{{ notification.post_fk.image.url }}">
+                
+                {% elif notification.notification_type == "comment" %}
+                    <img src="{{ notification.post_fk.image.url }}">
+
+                {% elif notification.notification_type == "follow" %}
+
+                    {% if notification.sender.id not in my_following %}
+                        <a href="{% url 'follow_unfollow' pk=notification.sender.id %}"
+                           class="btn btn-primary"
+                           style="padding: 6px 16px; font-size: 13px;">
+                           Follow Back
+                        </a>
+                    {% else %}
+                        <button class="btn" style="padding: 6px 16px; font-size: 13px;">
+                            Following
+                        </button>
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+     <div style="text-align:center; padding: 60px 20px;">
+          <i class="ph ph-bell" style="font-size: 48px; color: #ccc;"></i>
+           <h3>No Notifications Yet</h3>
+           <p style="color: rgb(6, 1, 1);">When someone interacts with you, it will appear here.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="index.html" class="nav-item">
+                <i class="ph ph-house" style="font-size: 24px;"></i>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <i class="ph ph-compass" style="font-size: 24px;"></i>
+            </a>
+            <a href="create.html" class="nav-item">
+                <i class="ph ph-plus-square" style="font-size: 24px;"></i>
+            </a>
+            <a href="messages.html" class="nav-item">
+                <i class="ph ph-chat-circle-text" style="font-size: 24px;"></i>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+            </a>
+        </nav>
+
+    </div>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

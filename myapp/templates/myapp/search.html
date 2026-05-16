@@ -1,0 +1,238 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Search</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/search.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Left Sidebar -->
+    <nav class="sidebar">
+        <div class="brand">
+            <i class="ph ph-infinity"></i>
+            <span>Together</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-item">
+                <i class="ph ph-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="{% url 'search' %}" class="nav-item active">
+                <i class="ph-fill ph-compass"></i>
+                <span>Explore</span>
+            </a>
+            <a href="{% url 'reels' %}" class="nav-item">
+                <i class="ph ph-video-camera"></i>
+                <span>Reels</span>
+            </a>
+            <a href="{% url 'chat-screen' %}" class="nav-item">
+                <i class="ph ph-chat-circle-text"></i>
+                <span>Messages</span>
+            </a>
+            <a href="{% url 'notification' %}" class="nav-item">
+                <i class="ph ph-bell"></i>
+                <span>Notifications</span>
+            </a>
+            <a href="{% url 'create-post' %}" class="nav-item">
+                <i class="ph ph-plus-square"></i>
+                <span>Create</span>
+            </a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <i class="ph ph-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="{% url 'settings' %}" class="nav-item">
+                <i class="ph ph-gear"></i>
+                <span>Settings</span>
+            </a>
+            <a href="{% url 'logout' %}" class="nav-item">
+                <i class="ph ph-sign-out"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+        <a href="{% url 'profile' %}" class="user-profile-sm">
+            <img src="{{ uid.profile_pic.url }}" alt="User">
+            <div class="info">
+                <h4>{{ uid.username }}</h4>
+                <p>@{{ uid.name }}</p>
+            </div>
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Search Bar -->
+        <div class="search-top">
+            <div class="search-input-wrap">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <form method="GET" action="{% url 'search' %}" style="flex:1; display:flex;">
+                    <input
+                        type="text"
+                        name="q"
+                        id="searchInput"
+                        placeholder="Search people, posts, tags..."
+                        value="{{ query }}"
+                        autocomplete="off"
+                    >
+                </form>
+                {% if query %}
+                <a href="{% url 'search' %}" class="search-clear">
+                    <i class="ph ph-x"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if query %}
+        <!-- Search Results -->
+        <div class="search-results-wrap">
+
+            {% if users %}
+            <div class="search-section-title">People</div>
+            {% for user in users %}
+           <div class="search-user-item">
+             <a href="{% url 'user-profile' pk=user.id %}" 
+               style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; flex:1;">
+               <img src="{{ user.profile_pic.url }}" alt="{{ user.username }}">
+              <div class="search-user-info">
+                 <h4>{{ user.username }}</h4>
+                  <p>{{ user.name }}</p>
+           </div>
+        </a>
+           {% if user.id in my_following %}
+           <a href="{% url 'follow_unfollow' pk=user.id %}?next=search" class="btn-follow" style="background: var(--beige-light) !important; color: var(--text-muted) !important;">Following</a>
+        {% else %}
+           <a href="{% url 'follow_unfollow' pk=user.id %}?next=search" class="btn-follow">Follow</a>
+        {% endif %}
+          </div>
+            {% endfor %}
+
+            {% elif query %}
+            <div class="search-empty">
+                <i class="ph ph-users"></i>
+                <p>No users found for "<strong>{{ query }}</strong>"</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+        <!-- Default state — show recent searches -->
+        {% if recent_searches %}
+        <div class="recent-searches-wrap">
+            <div class="recent-header">
+                <span class="search-section-title" style="margin-bottom:0;">Recent</span>
+                <a href="{% url 'search' %}?clear_all=1" class="recent-clear-all">Clear all</a>
+            </div>
+            {% for term in recent_searches %}
+            <div class="recent-item">
+                <a href="{% url 'search' %}?q={{ term }}" class="recent-item-link">
+                    <div class="recent-icon">
+                        <i class="ph ph-clock-counter-clockwise"></i>
+                    </div>
+                    <span class="recent-term">{{ term }}</span>
+                </a>
+                <a href="{% url 'search' %}?clear={{ term }}" class="recent-remove">
+                    <i class="ph ph-x"></i>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="search-empty" style="margin-top: 60px;">
+            <i class="ph ph-magnifying-glass"></i>
+            <p style="font-size: 15px; color: var(--text-sub);">Search for people</p>
+            <p style="font-size: 13px;">Type a username or name to find people</p>
+        </div>
+        {% endif %}
+        {% endif %}
+
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+        <div class="suggestion-item" style="padding: 0 10px 24px 10px;">
+            <div class="suggestion-user" style="gap: 16px;">
+                <a href="{% url 'profile' %}">
+                    <img src="{{ uid.profile_pic.url }}" alt="User" style="width:50px;height:50px;">
+                </a>
+                <div>
+                    <a href="{% url 'profile' %}">
+                        <h4 style="font-size:14px;">{{ uid.username }}</h4>
+                    </a>
+                    <p style="font-size:13px; color:var(--text-muted);">{{ uid.name }}</p>
+                </div>
+            </div>
+            <button class="btn-follow" style="font-size:12px;">Switch</button>
+        </div>
+
+        <div class="widget">
+            <div class="flex-between" style="margin-bottom:16px;">
+                <h3 style="margin-bottom:0;">Suggested for you</h3>
+                <a href="#" style="font-size:12px; font-weight:600; text-decoration:none; color:var(--text-main);">See all</a>
+            </div>
+            {% for user in suggested_users %}
+            <div class="suggestion-item">
+                <div class="suggestion-user">
+                    <img src="{{ user.profile_pic.url }}" alt="{{ user.username }}">
+                    <div>
+                        <h4>{{ user.username }}</h4>
+                        <p>{{ user.name }}</p>
+                    </div>
+                </div>
+                <a href="{% url 'follow_unfollow' pk=user.id %}?next=search" class="btn-follow" style="font-size:12px; text-decoration:none; text-align:center; display:inline-block;">
+                    Follow
+                </a>
+            </div>
+            {% empty %}
+            <p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px 0;">No suggestions</p>
+            {% endfor %}
+        </div>
+
+        <div style="font-size:12px; color:var(--text-muted); margin-top:20px;">
+            <p>About • Help • Press • API • Jobs • Privacy • Terms</p>
+            <p class="mt-4">© 2026 Together Social App</p>
+        </div>
+    </aside>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house" style="font-size:24px;"></i></a>
+        <a href="{% url 'search' %}" class="nav-item active"><i class="ph-fill ph-compass" style="font-size:24px;"></i></a>
+        <a href="{% url 'create-post' %}" class="nav-item"><i class="ph ph-plus-square" style="font-size:24px;"></i></a>
+        <a href="{% url 'chat-screen' %}" class="nav-item"><i class="ph ph-chat-circle-text" style="font-size:24px;"></i></a>
+        <a href="{% url 'profile' %}" class="nav-item">
+            <img src="{{ uid.profile_pic.url }}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+        </a>
+    </nav>
+
+</div>
+
+<script src="{% static 'myapp/js/script.js' %}"></script>
+<script>
+    // Live search on input
+    const input = document.getElementById('searchInput');
+    if (input) {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this.closest('form').submit();
+            }
+        });
+        // Auto-focus
+        input.focus();
+    }
+</script>
+
+</body>
+</html>

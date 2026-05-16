@@ -1,0 +1,360 @@
+/* ============================================
+   TOGETHER APP — Wine & Beige Edition
+   Reels Page — Complete Styles
+   Save as: myapp/static/myapp/css/reels.css
+   ============================================ */
+
+/* ── CSS Variables (mirrors home.css) ── */
+/* :root {
+    --bg:           #F5F0EA;
+    --sidebar-bg:   #F5F0EA;
+    --card-bg:      #FDFAF6;
+
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+
+    --beige:        #C4A882;
+    --beige-soft:   #D9C4A8;
+    --beige-light:  #F0E8DC;
+
+    --text-main:    #1A0A10;
+    --text-sub:     #3D2020;
+    --text-muted:   #6B5050;
+
+    --border:       rgba(114, 32, 54, 0.09);
+    --shadow-card:  0 2px 14px rgba(114, 32, 54, 0.07);
+    --shadow-hover: 0 6px 24px rgba(114, 32, 54, 0.12);
+    --radius-card:  16px;
+    --radius-pill:  999px;
+} */
+
+/* ══════════════════════════════════════
+   LAYOUT — no topbar, full height
+══════════════════════════════════════ */
+.reels-layout {
+    grid-template-columns: 260px 1fr !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+}
+
+/* Main: vertical padding for top+bottom gap, centered */
+.reels-main {
+    height: 100vh;
+    overflow: hidden;
+    padding: 20px 0 !important;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════
+   REELS CONTAINER
+══════════════════════════════════════ */
+.reels-container {
+    height: calc(100vh - 40px);
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    border-radius: 20px;
+}
+.reels-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* ══════════════════════════════════════
+   REEL ITEM
+══════════════════════════════════════ */
+.reel-item {
+    height: calc(100vh - 40px);
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    position: relative;
+    background: #0d0508;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+/* Vignette overlay */
+.reel-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(13, 5, 8, 0.55) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Right-edge wine-beige indicator for active reel */
+.reel-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2.5px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--wine), var(--beige));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: 0 20px 20px 0;
+}
+.reel-item.active-reel::after {
+    opacity: 0.55;
+}
+
+/* ══════════════════════════════════════
+   REEL VIDEO
+══════════════════════════════════════ */
+.reel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #0d0508;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+    border-radius: 20px;
+}
+
+/* ══════════════════════════════════════
+   REEL OVERLAY (info + actions)
+══════════════════════════════════════ */
+.reel-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 16px 36px 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 10;
+    background: linear-gradient(
+        to top,
+        rgba(13, 5, 8, 0.82) 0%,
+        rgba(13, 5, 8, 0.38) 55%,
+        transparent 100%
+    );
+    pointer-events: none;
+    animation: reelFadeIn 0.3s ease both;
+    border-radius: 0 0 20px 20px;
+}
+
+/* ══════════════════════════════════════
+   REEL INFO (left side)
+══════════════════════════════════════ */
+.reel-info {
+    flex: 1;
+    pointer-events: auto;
+    max-width: calc(100% - 72px);
+}
+
+.reel-info .post-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.reel-info .post-user img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--beige);
+    box-shadow: 0 2px 8px rgba(114, 32, 54, 0.35);
+}
+
+.reel-info .post-user h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+    margin: 0;
+}
+
+.reel-info > p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.90);
+    line-height: 1.55;
+    margin: 0;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
+
+.reel-location {
+    font-size: 12px !important;
+    opacity: 0.7;
+}
+
+/* ══════════════════════════════════════
+   REEL ACTIONS (right side)
+══════════════════════════════════════ */
+.reel-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    pointer-events: auto;
+}
+
+.reel-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.18s ease;
+    pointer-events: auto;
+}
+
+.reel-action-btn i {
+    font-size: 26px;
+    color: rgba(255, 255, 255, 0.90);
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.45));
+    transition: color 0.18s ease, filter 0.18s ease;
+    display: block;
+}
+
+.reel-action-btn span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.80);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    white-space: nowrap;
+}
+
+.reel-action-btn:hover {
+    transform: scale(1.15);
+}
+.reel-action-btn:hover i {
+    color: var(--wine-muted);
+    filter: drop-shadow(0 0 6px rgba(192, 137, 154, 0.6));
+}
+.reel-action-btn:hover span {
+    color: var(--wine-muted);
+}
+
+.reel-action-btn.liked i,
+.reel-action-btn.active i {
+    color: var(--wine-muted) !important;
+    filter: drop-shadow(0 0 8px rgba(192, 137, 154, 0.7)) !important;
+}
+.reel-action-btn.liked {
+    animation: heartPop 0.4s ease;
+}
+
+/* ══════════════════════════════════════
+   REEL TIMESTAMP
+══════════════════════════════════════ */
+.reel-time {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.60);
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    z-index: 10;
+}
+
+/* ══════════════════════════════════════
+   EMPTY STATE
+══════════════════════════════════════ */
+.reels-empty {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-muted);
+    font-size: 15px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* ══════════════════════════════════════
+   MOBILE NAV
+══════════════════════════════════════ */
+.mobile-nav-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.mobile-nav .nav-item i {
+    font-size: 24px !important;
+}
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes reelFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.35); }
+    70%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 640px) {
+    .reels-layout {
+        grid-template-columns: 1fr !important;
+        height: 100vh !important;
+    }
+    .reels-main {
+        padding: 12px 0 !important;
+    }
+    .reels-container {
+        height: calc(100vh - 24px);
+        max-width: 100%;
+        border-radius: 14px;
+    }
+    .reel-item {
+        height: calc(100vh - 24px);
+        border-radius: 14px;
+    }
+    .reel-info .post-user h4 { font-size: 13px; }
+    .reel-info > p            { font-size: 12px; }
+    .reel-action-btn i        { font-size: 22px; }
+    .reel-action-btn span     { font-size: 10px; }
+    .reel-actions             { gap: 14px; }
+}
+
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode .reels-main {
+    background: #1a1a1a !important;
+}
+
+body.dark-mode .reels-layout {
+    background: #1a1a1a !important;
+}
+
+body.dark-mode .app-container {
+    background: #1a1a1a !important;
+}

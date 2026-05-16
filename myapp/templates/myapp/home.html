@@ -1,0 +1,521 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Home</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar (Left) -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item active">
+                    <i class="ph-fill ph-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'search' %}" class="nav-item">
+                    <i class="ph ph-compass"></i>
+                    <span>Explore</span>
+                </a>
+                <a href="{% url 'reels' %}" class="nav-item">
+                    <i class="ph ph-video-camera"></i>
+                    <span>Reels</span>
+                </a>
+                <a href="{% url 'chat-screen' %}" class="nav-item">
+                    <i class="ph ph-chat-circle-text"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="{% url 'notification' %}" class="nav-item">
+                    <i class="ph ph-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="{% url 'create-post' %}" class="nav-item">
+                    <i class="ph ph-plus-square"></i>
+                    <span>Create</span>
+                </a>
+                <a href="{% url 'profile' %}" class="nav-item">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="{% url 'settings' %}" class="nav-item">
+                    <i class="ph ph-gear"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="{% url 'logout' %}" class="nav-item">
+                    <i class="ph ph-sign-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{uid.profile_pic.url}}" alt="User" />
+                <div class="info">
+                    <h4>{{uid.username}}</h4>
+                    <p>@{{uid.name}}</p>
+                </div>
+            </a>
+        </nav>
+
+        <main class="main-content" style="overflow: visible !important;">
+
+            <!-- Stories Section -->
+            <div class="stories-wrapper">
+
+                <!-- Left Arrow -->
+                <button id="storyPrev" class="story-arrow story-arrow-left" onclick="scrollStories(-1)">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+
+                <div class="stories-container" id="storiesScroll">
+
+ <div class="story-item-wrap">
+
+    {% if my_stories %}
+    <div onclick="openMyStories(event)" style="cursor:pointer;">
+    {% else %}
+    <div onclick="window.location.href='{% url 'create-story' %}'" style="cursor:pointer;">
+    {% endif %}
+
+        <div style="position:relative; width:60px; height:60px;">
+
+            <img src="{{ uid.profile_pic.url }}"
+                 style="
+                    width:60px;
+                    height:60px;
+                    border-radius:50%;
+                    object-fit:cover;
+                    border: 2px solid #F5F0EA;
+                    box-shadow: 0 0 0 2px #722036;
+                 ">
+
+            <!-- FIXED + BUTTON -->
+            <button
+                onclick="event.stopPropagation(); window.location.href='{% url 'create-story' %}'"
+                style="
+                    position:absolute;
+                    bottom:-2px;
+                    right:-2px;
+                    width:22px;
+                    height:22px;
+                    background:#722036;
+                    border-radius:50%;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    border:2px solid #F5F0EA;
+                    color:white;
+                    font-size:16px;
+                    font-weight:700;
+                    line-height:1;
+                    cursor:pointer;
+                    z-index:5;
+                    padding:0;
+                ">
+                +
+            </button>
+
+        </div>
+    </div>
+
+    <span style="
+        font-size:11px;
+        color:#B09898;
+        margin-top:6px;
+        display:block;
+        text-align:center;
+    ">
+        Your Story
+    </span>
+
+</div>
+
+                    <!-- My Stories Hidden Data -->
+                    <div id="myStoriesData" style="display:none;">
+                        {% for s in my_stories %}
+                        <div
+                            data-image="{% if s.image %}{{ s.image.url }}{% endif %}"
+                            data-video="{% if s.video %}{{ s.video.url }}{% endif %}"
+                            data-caption="{{ s.caption }}"
+                            data-music="{% if s.music %}{{ s.music.url }}{% endif %}">
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Following ki Stories -->
+                    <script>
+                        const allUsersStories = {
+                            {% for item in stories %}
+                            "{{ item.latest.user.id }}": {
+                                avatar: "{{ item.latest.user.profile_pic.url }}",
+                                username: "{{ item.latest.user.username }}",
+                                stories: [
+                                    {% for s in item.all %}
+                                    {
+                                        image: "{% if s.image %}{{ s.image.url }}{% endif %}",
+                                        video: "{% if s.video %}{{ s.video.url }}{% endif %}",
+                                        caption: "{{ s.caption|escapejs }}",
+                                        music: "{% if s.music %}{{ s.music.url }}{% endif %}"
+                                    }{% if not forloop.last %},{% endif %}
+                                    {% endfor %}
+                                ]
+                            }{% if not forloop.last %},{% endif %}
+                            {% endfor %}
+                        };
+                    </script>
+
+                    {% for item in stories %}
+                    <a href="#" class="story" onclick="openUserStories('{{ item.latest.user.id }}', event)">
+                        <div class="story-ring">
+                            <img src="{{ item.latest.user.profile_pic.url }}">
+                        </div>
+                        <span>{{ item.latest.user.username }}</span>
+                    </a>
+                    {% endfor %}
+
+                </div>
+
+                <!-- Right Arrow -->
+                <button id="storyNext" class="story-arrow story-arrow-right" onclick="scrollStories(1)">
+                    <i class="ph ph-caret-right"></i>
+                </button>
+
+            </div>
+            <!-- End Stories Section -->
+
+            <!-- Feed -->
+            <div class="feed-container">
+
+                {% for post in post_all %}
+                <article class="card post">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <img src="{{ post.user.profile_pic.url }}" alt="{{ post.user.username }}">
+                            <div>
+                                <h4>{{ post.user.username }}</h4>
+                                <p>
+                                   {% if post.location %}{{ post.location }} • {% endif %}
+                                 {{ post.whenpublished }}
+                                </p>
+                            </div>
+                        </div>
+                        <button><i class="ph ph-dots-three" style="font-size: 24px; color: var(--text-muted);"></i></button>
+                    </div>
+
+                  <a href="{% url 'post-view' pk=post.id %}">
+                      <div class="post-media">
+                     <img src="{{ post.image.url }}" ...>
+                     </div>
+                 </a>
+                  
+                  <div class="post-actions">
+                   <a href="{% url 'like-unlike' pk=post.id %}?next=home" class="action-btn like-btn">
+                    {% if post.id in liked_post_ids %}
+                    <i class="ph-fill ph-heart" style="color: var(--wine);"></i>
+                  {% else %}
+                    <i class="ph ph-heart"></i>
+                  {% endif %}
+                   </a>
+                       <a href="{% url 'post-view' pk=post.id %}" class="action-btn">
+                            <i class="ph ph-chat-circle"></i>
+                        </a>
+                        <button class="action-btn">
+                            <i class="ph ph-share-network"></i>
+                        </button>
+                        <button class="action-btn" style="margin-left: auto;">
+                            <i class="ph ph-bookmark-simple"></i>
+                        </button>
+                    </div>
+
+                    <p style="font-size: 14px; font-weight: 600; margin-top: 12px;">{{post.liked_post.count}} likes</p>
+
+                    <p style="font-size: 14px; margin-top: 6px;">
+                        <span style="font-weight: 600; margin-right: 6px;">{{ post.user.username }}</span>{{ post.caption }}
+                    </p>
+
+                    <a href="{% url 'post-view' pk=post.id %}" style="font-size: 13px; color: var(--text-muted); margin-top: 6px; display:block; text-decoration:none;">View all comments</a>
+
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px; text-transform: lowercase; letter-spacing: 0.5px;">{{ post.whenpublished }}</p>
+
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);">
+                      <img src="{{ uid.profile_pic.url }}" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+                     <form method="POST" action="{% url 'post-view' pk=post.id %}" style="flex:1; display:flex; align-items:center; gap:10px;">
+                     {% csrf_token %}
+                     <input type="text" name="comment" placeholder="Add a comment..." autocomplete="off"
+                     style="flex: 1; background: transparent; border: none; outline: none; font-size: 13px; color: var(--text-main);">
+                    <button type="submit" style="font-size: 13px; font-weight: 600; color: var(--wine); background:none; border:none; cursor:pointer;">Post</button>
+                   </form>
+                   </div>
+
+                </article>
+                {% empty %}
+                <p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">No posts yet!</p>
+                {% endfor %}
+
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="suggestion-item" style="padding: 0 10px 24px 10px;">
+                <div class="suggestion-user" style="gap: 16px;">
+                    <a href="{% url 'profile' %}">
+                        <img src="{{ uid.profile_pic.url }}" alt="User" style="width: 50px; height: 50px;">
+                    </a>
+                    <div>
+                        <a href="{% url 'profile' %}">
+                            <h4 style="font-size: 14px;">{{ uid.username }}</h4>
+                        </a>
+                        <p style="font-size: 13px; color: var(--text-muted);">{{ uid.name }}</p>
+                    </div>
+                </div>
+                <button class="btn-follow" style="font-size: 12px;">Switch</button>
+            </div>
+
+            <div class="widget">
+                <div class="flex-between" style="margin-bottom: 16px;">
+                    <h3 style="margin-bottom: 0;">Suggested for you</h3>
+                    <a href="#" style="font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--text-main);">See all</a>
+                </div>
+
+                {% for user in suggested_users %}
+                <div class="suggestion-item">
+                    <div class="suggestion-user">
+                        <img src="{{ user.profile_pic.url }}" alt="{{ user.username }}">
+                        <div>
+                           <a href="{% url 'user-profile' pk=user.id %}" style="text-decoration:none; color:inherit;">
+                            <h4>{{ user.username }}</h4>
+                        </a>
+                            <p>{{user.name}}</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'follow_unfollow' pk=user.id %}?next=home" class="btn-follow" style="font-size: 12px; text-decoration: none; text-align: center; display: inline-block;">
+                        Follow
+                    </a>
+                </div>
+                {% empty %}
+                <p style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 16px 0;">
+                    No suggestions available
+                </p>
+                {% endfor %}
+            </div>
+
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 20px;">
+                <p>About • Help • Press • API • Jobs • Privacy • Terms</p>
+                <p class="mt-4">© 2026 Together Social App</p>
+            </div>
+        </aside>
+        
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="ph-fill ph-house" style="font-size: 24px;"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="ph ph-compass" style="font-size: 24px;"></i>
+            </a>
+            <a href="create.html" class="nav-item">
+                <i class="ph ph-plus-square" style="font-size: 24px;"></i>
+            </a>
+            <a href="messages.html" class="nav-item">
+                <i class="ph ph-chat-circle-text" style="font-size: 24px;"></i>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Story Modal -->
+    <div id="storyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center;">
+
+        <button onclick="closeStory()" style="position:absolute; top:20px; right:24px; background:none; border:none; color:white; font-size:28px; cursor:pointer;">
+            <i class="ph ph-x"></i>
+        </button>
+
+        <div style="position:relative; width:360px; border-radius:16px; overflow:hidden; background:#111;">
+
+            <div style="position:absolute; top:0; left:0; right:0; height:3px; background:rgba(255,255,255,0.3); z-index:10;">
+                <div id="storyProgress" style="height:100%; background:white; width:0%;"></div>
+            </div>
+
+            <div style="position:absolute; top:12px; left:16px; display:flex; align-items:center; gap:10px; z-index:10;">
+                <img id="storyAvatar" src="" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid white;">
+                <p id="storyUsername" style="color:white; font-size:14px; font-weight:600; margin:0;"></p>
+            </div>
+
+            <div id="storyMedia" style="width:100%; min-height:580px; background:#000; display:flex; align-items:center; justify-content:center;"></div>
+
+            <div style="position:absolute; bottom:0; left:0; right:0; padding:16px; background:linear-gradient(transparent, rgba(0,0,0,0.7));">
+                <p id="storyCaption" style="color:white; font-size:13px; margin:0;"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+
+    <script>
+        // ── Story Modal Logic ──
+        let storyTimer = null;
+
+        window.closeStory = function() {
+    document.getElementById('storyModal').style.display = 'none';
+    clearTimeout(storyTimer);
+    document.getElementById('storyProgress').style.width = '0%';
+    
+    // Sab media band karo
+    const video = document.querySelector('#storyMedia video');
+    if (video) { video.pause(); video.src = ''; }
+    
+    const audio = document.querySelector('#storyMedia audio');
+    if (audio) { audio.pause(); audio.src = ''; }
+    
+    // mediaBox clear karo taaki koi bhi hidden audio/video na baje
+    document.getElementById('storyMedia').innerHTML = '';
+}
+
+        function playStoriesSequence(avatar, username, storiesArr, index) {
+    if (index >= storiesArr.length) {
+        window.closeStory();
+        return;
+    }
+
+    const s = storiesArr[index];
+
+    document.getElementById('storyAvatar').src = avatar;
+    document.getElementById('storyUsername').textContent = username;
+    document.getElementById('storyCaption').textContent = s.caption || '';
+
+    const mediaBox = document.getElementById('storyMedia');
+    mediaBox.innerHTML = '';
+
+    const modal = document.getElementById('storyModal');
+    modal.style.display = 'flex';
+    modal.style.justifyContent = 'center';
+    modal.style.alignItems = 'center';
+
+    clearTimeout(storyTimer);
+
+    function startProgress(durationSec) {
+        const progress = document.getElementById('storyProgress');
+        progress.style.transition = 'none';
+        progress.style.width = '0%';
+        setTimeout(() => {
+            progress.style.transition = `width ${durationSec}s linear`;
+            progress.style.width = '100%';
+        }, 50);
+
+        storyTimer = setTimeout(() => {
+            playStoriesSequence(avatar, username, storiesArr, index + 1);
+        }, durationSec * 1000);
+    }
+
+    if (s.video) {
+        // ── VIDEO: actual duration tak chale ──
+        const video = document.createElement('video');
+        video.src = s.video;
+        video.autoplay = true;
+        video.style = 'width:100%; max-height:580px; object-fit:cover;';
+        mediaBox.appendChild(video);
+
+        video.addEventListener('loadedmetadata', () => {
+            const dur = Math.min(video.duration, 60); // max 60s cap
+            startProgress(dur);
+        });
+
+        // fallback agar metadata load na ho
+        video.addEventListener('error', () => startProgress(15));
+
+    } else if (s.image && s.music) {
+        // ── IMAGE + MUSIC: music duration ya 30s, jo bhi kam ho ──
+        const audio = document.createElement('audio');
+        audio.src = s.music;
+        audio.autoplay = true;
+        audio.loop = false;
+        audio.style.display = 'none';
+        mediaBox.appendChild(audio);
+
+        const img = document.createElement('img');
+        img.src = s.image;
+        img.style = 'width:100%; max-height:580px; object-fit:cover;';
+        mediaBox.appendChild(img);
+
+        audio.addEventListener('loadedmetadata', () => {
+            const dur = Math.min(audio.duration, 30); // max 30s
+            startProgress(dur);
+        });
+
+        // fallback
+        audio.addEventListener('error', () => startProgress(30));
+
+    } else if (s.image) {
+        // ── NORMAL IMAGE: 15 second ──
+        const img = document.createElement('img');
+        img.src = s.image;
+        img.style = 'width:100%; max-height:580px; object-fit:cover;';
+        mediaBox.appendChild(img);
+
+        startProgress(15);
+    }
+}
+
+        window.openMyStories = function(event) {
+            event.preventDefault();
+            const storyDivs = document.querySelectorAll('#myStoriesData div');
+            const storiesArr = Array.from(storyDivs).map(d => ({
+                image: d.dataset.image,
+                video: d.dataset.video,
+                caption: d.dataset.caption,
+                music: d.dataset.music,
+            }));
+            playStoriesSequence('{{ uid.profile_pic.url }}', '{{ uid.username }}', storiesArr, 0);
+        }
+
+        window.openUserStories = function(userId, event) {
+            event.preventDefault();
+            const data = allUsersStories[userId];
+            if (!data) return;
+            playStoriesSequence(data.avatar, data.username, data.stories, 0);
+        }
+
+        // ── Stories Scroll Arrow Logic ──
+        // ── Stories Scroll Arrow Logic ──
+        const storiesEl = document.getElementById('storiesScroll');
+        const prevBtn   = document.getElementById('storyPrev');
+        const nextBtn   = document.getElementById('storyNext');
+
+        function updateArrows() {
+            // Left arrow: only when scrolled away from start
+            prevBtn.classList.toggle('visible', storiesEl.scrollLeft > 10);
+            // Right arrow: only when more content exists to the right
+            nextBtn.classList.toggle('visible',
+                storiesEl.scrollLeft + storiesEl.clientWidth < storiesEl.scrollWidth - 10
+            );
+            // Left fade on wrapper
+            storiesEl.closest('.stories-wrapper').classList.toggle('scrolled', storiesEl.scrollLeft > 10);
+        }
+
+        function scrollStories(dir) {
+            const scrollAmt = storiesEl.clientWidth - 40;
+            storiesEl.scrollBy({ left: dir * scrollAmt, behavior: 'smooth' });
+            setTimeout(updateArrows, 400);
+        }
+
+        storiesEl.addEventListener('scroll', updateArrows);
+        window.addEventListener('load', updateArrows);
+        window.addEventListener('resize', updateArrows);
+    </script>
+
+</body>
+</html>

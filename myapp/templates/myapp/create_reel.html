@@ -1,0 +1,249 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together | Create Reel</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/create_reel.css' %}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="ph ph-infinity"></i>
+                <span>Together</span>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house"></i><span>Home</span></a>
+                <a href="{% url 'search' %}" class="nav-item"><i class="ph ph-compass"></i><span>Explore</span></a>
+                <a href="{% url 'reels' %}" class="nav-item"><i class="ph ph-video-camera"></i><span>Reels</span></a>
+                <a href="{% url 'chat-screen' %}" class="nav-item"><i class="ph ph-chat-circle-text"></i><span>Messages</span></a>
+                <a href="{% url 'notification' %}" class="nav-item"><i class="ph ph-bell"></i><span>Notifications</span></a>
+
+                <div class="nav-item active open" id="createToggle">
+                    <i class="ph-fill ph-plus-square"></i>
+                    <span>Create</span>
+                    <i class="ph ph-caret-right caret"></i>
+                </div>
+                <div class="create-submenu" id="createMenu" style="display:block;">
+                    <a href="{% url 'create-post' %}">
+                        <i class="ph ph-image"></i>Create Post
+                    </a>
+                    <a href="{% url 'create-reel' %}" class="active-sub">
+                        <i class="ph ph-video-camera"></i>Create Reel
+                    </a>
+                </div>
+
+                <a href="{% url 'profile' %}" class="nav-item"><i class="ph ph-user"></i><span>Profile</span></a>
+                <a href="{% url 'settings' %}" class="nav-item"><i class="ph ph-gear"></i><span>Settings</span></a>
+                <a href="{% url 'logout' %}" class="nav-item"><i class="ph ph-sign-out"></i><span>Logout</span></a>
+            </div>
+            <a href="{% url 'profile' %}" class="user-profile-sm">
+                <img src="{{uid.profile_pic.url}}" alt="User" />
+                <div class="info">
+                    <h4>{{uid.username}}</h4>
+                    <p>@{{uid.name}}</p>
+                </div>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content reel-main">
+            <div class="reel-create-container">
+                <form method="POST" action="{% url 'create-reel' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="file" name="video" id="videoInput" accept="video/*" hidden required>
+                    <input type="file" name="cover_page" id="coverInput" accept="image/*" hidden>
+
+                    <div class="reel-card">
+                        <h2 class="reel-card-title">Create New Reel</h2>
+
+                        <!-- VIDEO UPLOAD ZONE -->
+                        <div class="reel-upload-zone" id="uploadZone">
+                            <label for="videoInput" class="reel-upload-label" id="uploadLabel">
+                                <div class="reel-upload-icon">
+                                    <i class="ph ph-video-camera"></i>
+                                </div>
+                                <h3>Select your video</h3>
+                                <p>MP4, MOV, WEBM — up to 60 seconds</p>
+                                <span class="reel-select-btn">Browse files</span>
+                            </label>
+
+                            <!-- Preview once video selected -->
+                            <div class="reel-preview-wrap" id="previewWrap">
+                                <video id="reelVideoPreview" loop playsinline muted></video>
+                                <div class="reel-preview-overlay">
+                                    <div class="reel-preview-user">
+                                        <span>@{{uid.username}}</span>
+                                    </div>
+                                    <div class="reel-preview-actions">
+                                        <i class="ph ph-heart"></i>
+                                        <i class="ph ph-chat-circle"></i>
+                                        <i class="ph ph-paper-plane-tilt"></i>
+                                    </div>
+                                </div>
+                                <div class="reel-progress-bar" id="reelProgress"></div>
+                                <button type="button" class="reel-change-btn" id="changeVideoBtn">
+                                    <i class="ph ph-arrows-clockwise"></i> Change video
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- COVER PHOTO -->
+                        <div class="reel-section">
+                            <label class="reel-section-label">Cover Photo</label>
+                            <div class="cover-row">
+                                <label for="coverInput" class="cover-thumb" id="coverThumbLabel">
+                                    <i class="ph ph-image" id="coverThumbIcon"></i>
+                                    <img id="coverThumbImg" alt="cover">
+                                </label>
+                                <div class="cover-info">
+                                    <p>Add a thumbnail</p>
+                                    <span>PNG, JPG — shown as reel cover</span>
+                                </div>
+                                <label for="coverInput" class="cover-select-link">Select</label>
+                            </div>
+                        </div>
+
+                        <!-- CAPTION -->
+                        <div class="reel-section">
+                            <label class="reel-section-label" for="captionInput">Caption</label>
+                            <textarea
+                                name="caption"
+                                id="captionInput"
+                                class="reel-textarea"
+                                placeholder="Describe your reel..."
+                                maxlength="200"
+                            ></textarea>
+                            <div class="char-count"><span id="charCount">0</span> / 200</div>
+                        </div>
+
+                        <!-- OPTIONS -->
+                        <div class="reel-options">
+
+                            <!-- Location -->
+                            <div class="opt-row" id="location-toggle">
+                                <div class="opt-left">
+                                    <div class="opt-icon"><i class="ph ph-map-pin"></i></div>
+                                    <span class="opt-label">Add Location</span>
+                                </div>
+                                <div class="opt-right">
+                                    <span class="opt-val" id="location-value">None</span>
+                                    <i class="ph ph-caret-right opt-caret" id="locCaret"></i>
+                                </div>
+                            </div>
+                            <div class="opt-panel" id="location-panel">
+                                <select name="location" id="location-select" class="opt-select">
+                                    <option value="">Select location</option>
+                                    <option>Ahmedabad</option>
+                                    <option>Surat</option>
+                                    <option>Mumbai</option>
+                                    <option>Delhi</option>
+                                    <option>Bangalore</option>
+                                    <option>London</option>
+                                    <option>New York</option>
+                                </select>
+                            </div>
+
+                            <!-- Tag People -->
+                            <div class="opt-row opt-row-last">
+                                <div class="opt-left">
+                                    <div class="opt-icon"><i class="ph ph-user-plus"></i></div>
+                                    <span class="opt-label">Tag People</span>
+                                </div>
+                                <i class="ph ph-caret-right opt-caret"></i>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="reel-submit-btn">
+                            <i class="ph ph-upload-simple"></i> Upload Reel
+                        </button>
+
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav">
+            <a href="{% url 'home' %}" class="nav-item"><i class="ph ph-house"></i></a>
+            <a href="#" class="nav-item"><i class="ph ph-compass"></i></a>
+            <a href="{% url 'create-reel' %}" class="nav-item active"><i class="ph-fill ph-plus-square"></i></a>
+            <a href="#" class="nav-item"><i class="ph ph-chat-circle-text"></i></a>
+            <a href="{% url 'profile' %}" class="nav-item">
+                <img src="{{uid.profile_pic.url}}" class="mobile-nav-avatar">
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        // Video select → preview
+        document.getElementById('videoInput').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const video = document.getElementById('reelVideoPreview');
+            video.src = URL.createObjectURL(file);
+            video.play();
+            document.getElementById('uploadLabel').style.display = 'none';
+            document.getElementById('previewWrap').style.display = 'block';
+
+            video.addEventListener('timeupdate', function () {
+                if (!video.duration) return;
+                const pct = (video.currentTime / video.duration) * 100;
+                document.getElementById('reelProgress').style.width = pct + '%';
+            });
+        });
+
+        // Change video
+        document.getElementById('changeVideoBtn').addEventListener('click', function () {
+            document.getElementById('videoInput').click();
+        });
+
+        // Cover select
+        document.getElementById('coverInput').addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+            const img = document.getElementById('coverThumbImg');
+            img.src = URL.createObjectURL(file);
+            img.style.display = 'block';
+            document.getElementById('coverThumbIcon').style.display = 'none';
+        });
+
+        // Caption char count
+        document.getElementById('captionInput').addEventListener('input', function () {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+
+        // Location toggle
+        document.getElementById('location-toggle').addEventListener('click', function () {
+            const panel = document.getElementById('location-panel');
+            const caret = document.getElementById('locCaret');
+            const open = panel.style.display === 'block';
+            panel.style.display = open ? 'none' : 'block';
+            caret.style.transform = open ? 'rotate(0deg)' : 'rotate(90deg)';
+        });
+
+        document.getElementById('location-select').addEventListener('change', function () {
+            document.getElementById('location-value').textContent = this.value || 'None';
+        });
+
+        // Sidebar create toggle
+        document.getElementById('createToggle').addEventListener('click', function () {
+            const menu = document.getElementById('createMenu');
+            const isOpen = menu.style.display === 'block';
+            menu.style.display = isOpen ? 'none' : 'block';
+            this.classList.toggle('open', !isOpen);
+        });
+    </script>
+
+    <script src="{% static 'myapp/js/script.js' %}"></script>
+</body>
+</html>

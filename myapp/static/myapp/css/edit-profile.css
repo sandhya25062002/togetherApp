@@ -1,0 +1,404 @@
+/* ============================================
+   TOGETHER APP — Edit Profile Page
+   Wine & Beige Edition
+   Save as: myapp/static/myapp/css/edit-profile.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables ── */
+/* :root {
+    --bg:           #F5F0EA;
+    --sidebar-bg:   #F5F0EA;
+    --card-bg:      #FDFAF6;
+
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+
+    --beige:        #C4A882;
+    --beige-soft:   #D9C4A8;
+    --beige-light:  #F0E8DC;
+
+    --text-main:    #1A0A10;
+    --text-sub:     #3D2020;
+    --text-muted:   #6B5050;
+
+    --border:       rgba(114, 32, 54, 0.09);
+    --shadow-card:  0 2px 14px rgba(114, 32, 54, 0.07);
+    --shadow-hover: 0 6px 24px rgba(114, 32, 54, 0.12);
+    --radius-card:  16px;
+    --radius-pill:  999px; */
+
+    /* styles.css compat */
+    /* --primary:      #722036;
+    --secondary:    #F2E4E8;
+    --bg-color:     #F5F0EA;
+    --bg-card:      #FDFAF6;
+    --border-color: rgba(114, 32, 54, 0.09);
+    --transition:   0.2s ease-in-out;
+} */
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+* { box-sizing: border-box; }
+
+body {
+    background: var(--bg) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: var(--text-main) !important;
+}
+
+/* ══════════════════════════════════════
+   TOPBAR — hidden
+══════════════════════════════════════ */
+.topbar {
+    display: none !important;
+}
+
+/* ══════════════════════════════════════
+   APP CONTAINER
+══════════════════════════════════════ */
+.app-container {
+    background: var(--bg) !important;
+    gap: 0 !important;
+}
+
+/* ══════════════════════════════════════
+   BRAND
+══════════════════════════════════════ */
+.brand {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    color: var(--wine) !important;
+    letter-spacing: 0.4px !important;
+    background: none !important;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand i { color: var(--beige) !important; }
+
+/* ══════════════════════════════════════
+   SIDEBAR
+══════════════════════════════════════ */
+.sidebar {
+    background: var(--sidebar-bg) !important;
+    border-right: none !important;
+    box-shadow: none !important;
+    padding: 24px !important;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-sub) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 10px 16px !important;
+    transition: background 0.18s ease, color 0.18s ease !important;
+    margin: 1px 0 !important;
+    background: none !important;
+    text-decoration: none;
+}
+.nav-item i { font-size: 20px !important; color: inherit !important; }
+.nav-item:hover { background: var(--wine-light) !important; color: var(--wine) !important; }
+.nav-item.active {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+    font-weight: 600 !important;
+}
+
+.user-profile-sm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    border-radius: var(--radius-card) !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 10px 12px !important;
+    transition: background 0.18s ease !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+.user-profile-sm:hover { background: var(--wine-light) !important; }
+.user-profile-sm img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.user-profile-sm .info h4 { color: var(--text-main) !important; font-size: 13px !important; font-weight: 600 !important; margin: 0; }
+.user-profile-sm .info p  { color: var(--text-muted) !important; font-size: 12px !important; margin: 0; }
+
+/* ══════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════ */
+.main-content {
+    background: transparent !important;
+    padding-bottom: 60px !important;
+}
+
+/* ══════════════════════════════════════
+   PAGE HEADING
+══════════════════════════════════════ */
+.main-content h2 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: var(--wine) !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* ══════════════════════════════════════
+   CARD
+══════════════════════════════════════ */
+.card {
+    background: var(--card-bg) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 28px !important;
+    box-shadow: var(--shadow-card) !important;
+    border: 1px solid var(--border) !important;
+    animation: fadeUp 0.35s ease both;
+}
+
+/* ══════════════════════════════════════
+   PROFILE IMAGE PREVIEW
+══════════════════════════════════════ */
+#preview {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 2px !important;
+    background: linear-gradient(135deg, var(--wine), var(--beige)) !important;
+    border: 2px solid var(--bg) !important;
+    box-shadow: 0 2px 10px rgba(114, 32, 54, 0.15) !important;
+}
+
+/* ══════════════════════════════════════
+   CHANGE PHOTO BUTTON
+══════════════════════════════════════ */
+.card label.btn {
+    background: var(--beige-light) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-sub) !important;
+    border-radius: 10px !important;
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+.card label.btn:hover {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+    border-color: var(--wine-muted) !important;
+}
+
+/* ══════════════════════════════════════
+   FORM — INPUT GROUP
+══════════════════════════════════════ */
+.input-group {
+    margin-bottom: 18px !important;
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px !important;
+    color: var(--text-muted) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.input-control {
+    width: 100%;
+    padding: 11px 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+    background: var(--beige-light) !important;
+    color: var(--text-main) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 14px !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+    outline: none;
+}
+
+.input-control:focus {
+    border-color: var(--wine-muted) !important;
+    box-shadow: 0 0 0 3px rgba(114, 32, 54, 0.08) !important;
+    background: var(--card-bg) !important;
+}
+
+.input-control::placeholder {
+    color: var(--wine-muted) !important;
+}
+
+textarea.input-control {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.6 !important;
+}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn {
+    padding: 9px 22px !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    text-align: center;
+    transition: all 0.18s ease !important;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+/* Cancel button */
+.btn:not(.btn-primary) {
+    background: var(--beige-light) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-sub) !important;
+}
+.btn:not(.btn-primary):hover {
+    background: var(--wine-light) !important;
+    color: var(--wine) !important;
+    border-color: var(--wine-muted) !important;
+}
+
+/* Save Changes button */
+.btn-primary {
+    background: var(--wine) !important;
+    color: #fff !important;
+    border: none !important;
+}
+.btn-primary:hover {
+    background: var(--wine-soft) !important;
+    box-shadow: 0 4px 14px rgba(114, 32, 54, 0.28) !important;
+}
+
+/* ══════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--beige-light); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--beige-soft); }
+
+/* ══════════════════════════════════════
+   ANIMATION
+══════════════════════════════════════ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .app-container { grid-template-columns: 80px 1fr !important; }
+    .sidebar .nav-item span,
+    .brand span,
+    .user-profile-sm .info { display: none; }
+    .brand { justify-content: center; }
+    .nav-item { justify-content: center; padding: 14px !important; }
+}
+
+@media (max-width: 768px) {
+    .app-container { grid-template-columns: 1fr !important; }
+    .sidebar { display: none; }
+    .main-content { padding-bottom: 80px !important; }
+    .card { padding: 20px !important; }
+}
+
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode .main-content h2 {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .card {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3) !important; 
+}
+
+body.dark-mode .input-control {
+    background: #2e2e2e !important;
+    color: #f0f0f0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .input-control:focus {
+    background: #333333 !important;
+}
+
+body.dark-mode .input-group label {
+    color: #888888 !important;
+}
+
+body.dark-mode .card label.btn,
+body.dark-mode .btn:not(.btn-primary) {
+    background: #2e2e2e !important;
+    color: #c0c0c0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .card label.btn:hover,
+body.dark-mode .btn:not(.btn-primary):hover {
+    background: rgba(114, 32, 54, 0.3) !important;
+    color: #e8a0b0 !important;
+}
+
+.main-content .card {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.main-content {
+    align-items: stretch !important;
+    display: block !important;
+}
+
+.main-content > div {
+    max-width: 700px !important;
+    width: 100% !important;
+    margin: 40px auto !important;
+    padding: 0 24px !important;
+}
+
+body.dark-mode .btn-primary {
+    color: #ffffff !important;
+}
+
+button.btn-primary,
+button.btn.btn-primary {
+    color: #ffffff !important;
+    background: var(--wine) !important;
+}

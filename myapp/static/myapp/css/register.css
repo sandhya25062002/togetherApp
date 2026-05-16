@@ -1,0 +1,377 @@
+/* ============================================
+   TOGETHER APP — Register Page
+   Wine & Beige Edition — matches login.css
+   Save as: myapp/static/myapp/css/register.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --bg:           #F5F0EA;
+    --card-bg:      #FDFAF6;
+    --wine:         #722036;
+    --wine-soft:    #9A3050;
+    --wine-light:   #F2E4E8;
+    --wine-muted:   #C0899A;
+    --beige:        #C4A882;
+    --beige-light:  #F0E8DC;
+    --text-main:    #1A0F14;
+    --text-sub:     #4A2B33;
+    --text-muted:   #7B6268;
+    --border:       rgba(114, 32, 54, 0.12);
+    --shadow-card:  0 4px 24px rgba(114, 32, 54, 0.09);
+    --radius-card:  20px;
+    --radius-pill:  999px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    margin: 0 !important;
+    background: var(--bg) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    color: var(--text-main) !important;
+    min-height: 100vh !important;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(114, 32, 54, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(196, 168, 130, 0.12) 0%, transparent 55%) !important;
+}
+
+/* ══════════════════════════════════════
+   PAGE
+══════════════════════════════════════ */
+.auth-page {
+    background: transparent !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 40px 16px !important;
+}
+
+/* ══════════════════════════════════════
+   CARD
+══════════════════════════════════════ */
+.auth-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 44px 52px !important;
+    max-width: 520px !important;
+    width: 100% !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* ══════════════════════════════════════
+   LOGO
+══════════════════════════════════════ */
+.auth-brand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin-bottom: 6px !important;
+}
+.auth-brand img {
+    width: 150px !important;
+}
+.auth-brand-line {
+    width: 32px !important;
+    height: 2px !important;
+    background: var(--wine) !important;
+    border-radius: 2px !important;
+    margin-top: 12px !important;
+    opacity: 0.4 !important;
+}
+
+/* ══════════════════════════════════════
+   HEADING
+══════════════════════════════════════ */
+.auth-heading {
+    text-align: center !important;
+    margin: 18px 0 28px !important;
+}
+.auth-heading h2 {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    margin-bottom: 6px !important;
+    letter-spacing: 0.3px !important;
+}
+.auth-heading p {
+    font-size: 13.5px !important;
+    color: var(--text-muted) !important;
+}
+
+/* ══════════════════════════════════════
+   INPUT GROUPS — all single column
+══════════════════════════════════════ */
+.input-group {
+    display: flex !important;
+    flex-direction: column !important;
+    margin-bottom: 16px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    width: 100% !important;
+}
+
+.input-group label {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-sub) !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+.input-control {
+    background: var(--beige-light) !important;
+    border: 1.5px solid transparent !important;
+    color: var(--text-main) !important;
+    border-radius: 10px !important;
+    padding: 11px 14px !important;
+    width: 100% !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 14px !important;
+    outline: none !important;
+    transition: border-color 0.18s, background 0.18s !important;
+}
+.input-control::placeholder {
+    color: var(--text-muted) !important;
+}
+.input-control:focus {
+    border-color: var(--wine-muted) !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 3px rgba(114, 32, 54, 0.07) !important;
+}
+
+/* Autofill fix */
+.input-control:-webkit-autofill,
+.input-control:-webkit-autofill:hover,
+.input-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 999px var(--beige-light) inset !important;
+    box-shadow: 0 0 0 999px var(--beige-light) inset !important;
+    -webkit-text-fill-color: var(--text-main) !important;
+    caret-color: var(--text-main) !important;
+    transition: background-color 9999s ease-in-out 0s !important;
+}
+
+/* ══════════════════════════════════════
+   GENDER
+══════════════════════════════════════ */
+.gender-options {
+    display: flex !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+.gender-option {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    padding: 11px !important;
+    background: var(--beige-light) !important;
+    border: 1.5px solid transparent !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--text-sub) !important;
+    transition: all 0.18s ease !important;
+}
+.gender-option i {
+    font-size: 17px !important;
+}
+.gender-option input[type="radio"] {
+    display: none !important;
+}
+.gender-option:has(input:checked) {
+    background: var(--wine-light) !important;
+    border-color: var(--wine-muted) !important;
+    color: var(--wine) !important;
+}
+
+/* ══════════════════════════════════════
+   TERMS
+══════════════════════════════════════ */
+.terms-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    font-size: 13px !important;
+    color: var(--text-sub) !important;
+    margin: 18px 0 20px !important;
+}
+.terms-row input[type="checkbox"] {
+    accent-color: var(--wine) !important;
+    width: 15px !important;
+    height: 15px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+.terms-row label { cursor: pointer !important; }
+
+/* ══════════════════════════════════════
+   BUTTON
+══════════════════════════════════════ */
+.btn-register {
+    background: var(--wine) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: var(--radius-pill) !important;
+    padding: 13px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    font-family: 'DM Sans', sans-serif !important;
+    cursor: pointer !important;
+    letter-spacing: 0.3px !important;
+    box-shadow: 0 4px 14px rgba(114, 32, 54, 0.25) !important;
+    transition: background 0.18s, transform 0.12s, box-shadow 0.18s !important;
+}
+.btn-register:hover {
+    background: var(--wine-soft) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(114, 32, 54, 0.32) !important;
+}
+.btn-register:active {
+    transform: translateY(0) !important;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.auth-footer {
+    margin-top: 18px !important;
+    font-size: 13.5px !important;
+    color: var(--text-muted) !important;
+    text-align: center !important;
+}
+.auth-footer a {
+    color: var(--wine) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+.auth-footer a:hover {
+    color: var(--wine-soft) !important;
+}
+
+/* ══════════════════════════════════════
+   ERROR
+══════════════════════════════════════ */
+.alert-error {
+    background: var(--wine-light) !important;
+    border: 1px solid rgba(114, 32, 54, 0.2) !important;
+    color: var(--wine) !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+}
+
+/* ══════════════════════════════════════
+   MOBILE
+══════════════════════════════════════ */
+@media (max-width: 560px) {
+    .auth-card {
+        padding: 32px 24px !important;
+    }
+}
+
+/* ══════════════════════════════════════
+   DARK MODE
+══════════════════════════════════════ */
+body.dark-mode {
+    background: #1a1a1a !important;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(114, 32, 54, 0.1) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 80%, rgba(196, 168, 130, 0.06) 0%, transparent 55%) !important;
+}
+
+body.dark-mode .auth-card {
+    background: #242424 !important;
+    border-color: rgba(255,255,255,0.07) !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+
+body.dark-mode .auth-brand img {
+    filter: brightness(1.8) contrast(1.1) !important;
+}
+
+body.dark-mode .auth-brand-line {
+    background: #e8a0b0 !important;
+}
+
+body.dark-mode .auth-heading h2 {
+    color: #f0f0f0 !important;
+}
+
+body.dark-mode .auth-heading p {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .input-group label {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .input-control {
+    background: #2e2e2e !important;
+    color: #f0f0f0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .input-control::placeholder {
+    color: #666666 !important;
+}
+
+body.dark-mode .input-control:focus {
+    background: #333333 !important;
+    border-color: var(--wine-muted) !important;
+}
+
+body.dark-mode .input-control:-webkit-autofill,
+body.dark-mode .input-control:-webkit-autofill:hover,
+body.dark-mode .input-control:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 999px #2e2e2e inset !important;
+    -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+body.dark-mode .gender-option {
+    background: #2e2e2e !important;
+    color: #c0c0c0 !important;
+    border-color: rgba(255,255,255,0.1) !important;
+}
+
+body.dark-mode .gender-option:has(input:checked) {
+    background: rgba(114, 32, 54, 0.3) !important;
+    border-color: var(--wine-muted) !important;
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .terms-row {
+    color: #c0c0c0 !important;
+}
+
+body.dark-mode .auth-footer {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .auth-footer a {
+    color: #e8a0b0 !important;
+}
+
+body.dark-mode .auth-footer a:hover {
+    color: #ffffff !important;
+}
+
+body.dark-mode .alert-error {
+    background: rgba(114, 32, 54, 0.2) !important;
+    border-color: rgba(114, 32, 54, 0.4) !important;
+    color: #e8a0b0 !important;
+}
